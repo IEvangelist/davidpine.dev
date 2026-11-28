@@ -459,12 +459,11 @@ const targets: ShareTarget[] = [
     min-height: 0;
     padding: 0;
     place-items: center;
-    border: 1px solid var(--theme-border-strong);
-    border-radius: 50%;
-    color: var(--theme-foreground);
-    background: color-mix(in oklab, var(--theme-surface-raised) 92%, transparent);
-    box-shadow: 0 0.8rem 2.4rem var(--theme-shadow);
-    backdrop-filter: blur(16px);
+    border: var(--border-thin);
+    border-radius: 0;
+    color: var(--ink);
+    background: var(--paper);
+    box-shadow: 3px 3px 0 var(--shadow-color);
     transition:
       color var(--duration-fast) var(--ease-out-expo),
       background-color var(--duration-fast) var(--ease-out-expo),
@@ -494,7 +493,7 @@ const targets: ShareTarget[] = [
     min-height: 2.75rem;
     padding: 0.5rem 0.65rem;
     border-color: transparent;
-    border-radius: 0.5rem;
+    border-radius: 0;
     color: var(--theme-overlay-text, var(--theme-foreground));
     background: transparent;
     font-size: 0.78rem;
@@ -544,14 +543,15 @@ const targets: ShareTarget[] = [
   .share-trigger:hover,
   .share-trigger:focus-visible,
   post-share:has(.share-popover:popover-open) .share-trigger {
-    border-color: var(--theme-accent);
-    color: var(--theme-on-accent);
-    background: var(--theme-accent);
-    transform: translateY(-2px);
+    color: var(--on-accent-3);
+    background: var(--accent-3);
+    box-shadow: 5px 5px 0 var(--shadow-color);
+    transform: translate(-2px, -2px);
   }
 
   .share-trigger:active {
-    transform: scale(0.94);
+    box-shadow: 0 0 0 var(--shadow-color);
+    transform: translate(3px, 3px);
   }
 
   .share-trigger svg {
@@ -568,18 +568,13 @@ const targets: ShareTarget[] = [
     margin: 0;
     padding: 1rem;
     overflow-y: auto;
-    border: 1px solid var(--theme-border-strong);
-    border-radius: var(--radius-panel);
-    color: var(--theme-overlay-text, var(--theme-foreground));
-    background: color-mix(
-      in oklab,
-      var(--theme-overlay-surface, var(--theme-surface-raised)) 94%,
-      transparent
-    );
-    box-shadow: 0 1.5rem 5rem var(--theme-shadow);
+    border: var(--border);
+    border-radius: 0;
+    color: var(--ink);
+    background: var(--paper);
+    box-shadow: var(--shadow-lg);
     opacity: 0;
-    transform: translateY(0.6rem) scale(0.98);
-    backdrop-filter: blur(22px);
+    transform: translateY(0.6rem);
     transition:
       opacity var(--duration-fast) var(--ease-out-expo),
       transform var(--duration-fast) var(--ease-out-expo),
@@ -604,24 +599,23 @@ const targets: ShareTarget[] = [
 
   .share-popover:popover-open {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 
   @starting-style {
     .share-popover:popover-open {
       opacity: 0;
-      transform: translateY(0.6rem) scale(0.98);
+      transform: translateY(0.6rem);
     }
   }
 
   .share-popover::backdrop {
-    background: color-mix(in oklab, var(--theme-background) 42%, transparent);
-    backdrop-filter: blur(2px);
+    background: color-mix(in oklab, var(--ink) 18%, transparent);
   }
 
   .share-heading {
     margin: 0.1rem 0.2rem 0.8rem;
-    color: var(--theme-overlay-accent, var(--theme-accent));
+    color: var(--ink);
     font-family: var(--font-mono);
     font-size: 0.72rem;
     font-weight: 700;
@@ -637,11 +631,14 @@ const targets: ShareTarget[] = [
     align-items: center;
     gap: 0.625rem;
     padding: 0.65rem 0.85rem;
-    border: 1px solid var(--theme-border-strong);
-    border-radius: var(--radius-control);
-    font: inherit;
-    font-size: 0.875rem;
+    border: var(--border-thin);
+    border-radius: 0;
+    box-shadow: 3px 3px 0 var(--shadow-color);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
     font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     text-align: left;
     transition:
       color var(--duration-fast) var(--ease-out-expo),
@@ -652,34 +649,29 @@ const targets: ShareTarget[] = [
 
   .native-share {
     margin-bottom: 0.75rem;
-    border-color: var(--theme-accent);
-    color: var(--theme-on-accent);
-    background: var(--theme-accent);
+    color: var(--on-accent-1);
+    background: var(--accent-1);
   }
 
   .copy-link {
     margin-top: 0.75rem;
-    color: var(--theme-overlay-text, var(--theme-foreground));
-    background: color-mix(in oklab, var(--theme-overlay-text) 4%, transparent);
+    color: var(--ink);
+    background: var(--paper);
   }
 
-  .native-share:hover {
-    border-color: var(--theme-foreground);
-    color: var(--theme-background);
-    background: var(--theme-foreground);
-    transform: translateY(-1px);
-  }
-
+  .native-share:hover,
   .copy-link:hover,
   .copy-link:focus-visible {
-    border-color: var(--theme-accent);
-    background: var(--theme-accent-soft);
-    transform: translateY(-1px);
+    color: var(--on-accent-3);
+    background: var(--accent-3);
+    box-shadow: 5px 5px 0 var(--shadow-color);
+    transform: translate(-2px, -2px);
   }
 
   .native-share:active,
   .copy-link:active {
-    transform: scale(0.98);
+    box-shadow: 0 0 0 var(--shadow-color);
+    transform: translate(3px, 3px);
   }
 
   .native-share[hidden],
@@ -711,12 +703,13 @@ const targets: ShareTarget[] = [
     justify-content: center;
     gap: 0.5rem;
     padding: 0.65rem 0.35rem;
-    border: 1px solid var(--theme-border);
-    border-radius: 0.85rem;
-    color: var(--theme-overlay-text, var(--theme-foreground));
-    background: color-mix(in oklab, var(--theme-overlay-text) 4%, transparent);
-    font-size: 0.72rem;
-    font-weight: 600;
+    border: var(--border-thin);
+    border-radius: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
     line-height: 1.2;
     text-align: center;
     text-decoration: none;
@@ -734,14 +727,15 @@ const targets: ShareTarget[] = [
 
   .share-destination:hover,
   .share-destination:focus-visible {
-    border-color: var(--theme-accent-medium);
-    color: var(--theme-overlay-accent, var(--theme-accent));
-    background: var(--theme-accent-soft);
-    transform: translateY(-2px);
+    color: var(--on-accent-3);
+    background: var(--accent-3);
+    box-shadow: 4px 4px 0 var(--shadow-color);
+    transform: translate(-2px, -2px);
   }
 
   .share-destination:active {
-    transform: scale(0.98);
+    box-shadow: 0 0 0 var(--shadow-color);
+    transform: translate(2px, 2px);
   }
 
   .copy-icon {
@@ -750,13 +744,12 @@ const targets: ShareTarget[] = [
   }
 
   .copy-link[data-state='copied'] {
-    border-color: var(--theme-green);
-    background: color-mix(in oklab, var(--theme-green) 14%, transparent);
+    color: var(--on-accent-2);
+    background: var(--accent-2);
   }
 
   .copy-link[data-state='error'] {
-    border-color: var(--theme-warning);
-    background: color-mix(in oklab, var(--theme-warning) 14%, transparent);
+    background: color-mix(in oklab, var(--theme-warning) 18%, var(--paper));
   }
 
   .copy-fallback {
@@ -766,8 +759,8 @@ const targets: ShareTarget[] = [
   .copy-fallback input {
     width: 100%;
     box-sizing: border-box;
-    border: 1px solid var(--theme-warning);
-    border-radius: 0.75rem;
+    border: var(--border-thin);
+    border-radius: 0;
     background: var(--theme-overlay-surface, var(--theme-surface));
     padding: 0.55rem 0.625rem;
     color: var(--theme-overlay-text, var(--theme-foreground));

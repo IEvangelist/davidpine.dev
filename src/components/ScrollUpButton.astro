@@ -53,33 +53,39 @@ import { Icon } from 'astro-icon/components'
     min-height: 0;
     padding: 0;
     place-items: center;
-    border: 1px solid var(--theme-accent);
-    border-radius: 50%;
-    color: var(--theme-on-accent);
-    background: var(--theme-accent);
-    box-shadow: 0 0.8rem 2.4rem var(--theme-shadow);
+    border: var(--border);
+    border-radius: 0;
+    color: var(--on-accent-1);
+    background: var(--accent-1);
+    box-shadow: var(--shadow-sm);
     opacity: 0;
-    transform: translateY(0.75rem) scale(0.92);
+    transform: translateY(0.75rem);
     transition:
       opacity var(--duration-fast) var(--ease-out-expo),
       transform var(--duration-fast) var(--ease-out-expo),
+      box-shadow var(--duration-press) var(--ease-snap),
       color var(--duration-fast) var(--ease-out-expo),
       background-color var(--duration-fast) var(--ease-out-expo);
   }
 
   .scroll-up.is-visible {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 
   .scroll-up:hover {
-    color: var(--theme-surface);
-    background: var(--theme-foreground);
+    color: var(--on-accent-3);
+    background: var(--accent-3);
+    box-shadow: 6px 6px 0 var(--shadow-color);
+  }
+
+  .scroll-up:active {
+    box-shadow: 0 0 0 var(--shadow-color);
   }
 
   .scroll-up svg {
-    width: 1.25rem;
-    height: 1.25rem;
+    width: 1.35rem;
+    height: 1.35rem;
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -28,34 +28,10 @@ const isCurrent =
 <style>
   .nav-link {
     position: relative;
-    color: var(--theme-text-muted);
+    color: var(--ink);
     font-size: 0.94rem;
     font-weight: 600;
     text-decoration: none;
     transition: color var(--duration-fast) var(--ease-out-expo);
-  }
-
-  .nav-link:hover,
-  .nav-link[aria-current='page'] {
-    color: var(--theme-foreground);
-  }
-
-  .nav-link::after {
-    position: absolute;
-    right: 0;
-    bottom: -0.35rem;
-    left: 0;
-    height: 1px;
-    background: var(--theme-accent);
-    content: '';
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform var(--duration-fast) var(--ease-out-expo);
-  }
-
-  .nav-link:hover::after,
-  .nav-link[aria-current='page']::after {
-    transform: scaleX(1);
-    transform-origin: left;
   }
 </style>
