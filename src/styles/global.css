@@ -148,7 +148,7 @@
   --dot-color: color-mix(in oklab, var(--theme-accent) 16%, transparent);
 
   --page-gutter: clamp(1rem, 4vw, 4.5rem);
-  --section-space: clamp(4.5rem, 10vw, 9rem);
+  --section-space: clamp(3.5rem, 7vw, 6.5rem);
   --content-wide: 90rem;
   --content-medium: 72rem;
   --content-reading: 46rem;
@@ -281,6 +281,11 @@ body.dialog-open {
   font-family: var(--font-display);
 }
 
+/* Clash Display has a narrow word space; open it up wherever the display face is used. */
+:where(h1, h2, h3, h4, h5, h6, .font-display, .display-title, .section-title) {
+  word-spacing: 0.12em;
+}
+
 .display-title {
   max-width: 12ch;
   margin: 0;
@@ -288,7 +293,7 @@ body.dialog-open {
   font-weight: 700;
   line-height: 0.9;
   letter-spacing: -0.03em;
-  word-spacing: 0.08em;
+  word-spacing: 0.12em;
   color: var(--theme-heading1);
   text-wrap: balance;
 }
@@ -300,7 +305,7 @@ body.dialog-open {
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.025em;
-  word-spacing: 0.06em;
+  word-spacing: 0.12em;
   color: var(--theme-heading2);
   text-wrap: balance;
 }
@@ -720,7 +725,7 @@ button {
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: -0.02em;
-    word-spacing: 0.06em;
+    word-spacing: 0.12em;
     text-wrap: balance;
     scroll-margin-top: 6rem;
 

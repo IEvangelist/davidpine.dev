@@ -14,6 +14,7 @@ import photoStage from '~/assets/pics/70.jpg'
 import photoConference from '~/assets/pics/128.jpg'
 import photoCommunity from '~/assets/pics/60.jpg'
 import { dometrain } from '~/data/dometrain'
+import { speakingEvents } from '~/data/speaking'
 
 const home = await getCollection('home')
 let HomeContent
@@ -32,6 +33,20 @@ const newestPosts = [...sortedPosts].reverse()
 const [featuredPost, ...recentPosts] = newestPosts.slice(0, 4)
 const postsHaveTags = sortedPosts.some((post) => post.data.tags?.length)
 const postsHaveSeries = sortedPosts.some((post) => post.data.series)
+const firstPostYear = Math.min(...sortedPosts.map((post) => post.data.published.getFullYear()))
+const heroStats = [
+  { label: 'Articles', value: sortedPosts.length },
+  { label: 'Talks given', value: speakingEvents.filter((e) => e.status === 'past').length },
+  {
+    label: 'Cities',
+    value: new Set(
+      speakingEvents
+        .map((e) => e.location && `${e.location.city}|${e.location.region ?? e.location.country}`)
+        .filter(Boolean),
+    ).size,
+  },
+  { label: 'Years writing', value: new Date().getFullYear() - firstPostYear },
+]
 
 const credentials = [
   {
@@ -72,7 +87,7 @@ const credentials = [
 <Layout>
   {
     HomeContent && (
-      <HomeBanner avatarImage={homeAvatarImage}>
+      <HomeBanner avatarImage={homeAvatarImage} stats={heroStats}>
         <HomeContent />
       </HomeBanner>
     )
@@ -105,7 +120,8 @@ const credentials = [
     featuredPost && (
       <section class="home-section writing-section">
         <header class="section-heading" data-reveal>
-          <h2 class="section-title">Latest writing</h2>
+          <p class="kicker kicker--accent">01 / Writing</p>
+          <h2 class="section-title">Latest <span class="hl hl--sun">writing</span></h2>
           <p class="lead">
             Articles on .NET, Aspire, AI, and the web, grounded in real projects.
           </p>
@@ -119,7 +135,7 @@ const credentials = [
           ))}
         </div>
 
-        <a class="section-link" href="/posts">
+        <a class="btn btn--primary section-link" href="/posts">
           Browse every article
           <Icon name="ph:arrow-right" aria-hidden="true" />
         </a>
@@ -131,6 +147,7 @@ const credentials = [
     (postsHaveSeries || postsHaveTags) && (
       <section class="home-section discovery-section">
         <header class="section-heading" data-reveal>
+          <p class="kicker kicker--alt">02 / Topics</p>
           <h2 class="section-title">Browse by topic</h2>
           <p class="lead">
             {postsHaveSeries
@@ -166,12 +183,12 @@ const credentials = [
     homeGithubCalendar && (
       <section class="home-section activity-section">
         <div class="activity-copy" data-reveal>
-          <p class="ui-label">Open source</p>
-          <h2 class="section-title">Open-source work</h2>
+          <p class="kicker">03 / Open source</p>
+          <h2 class="section-title">Open‑source work</h2>
           <p class="lead">
             Explore the code, documentation, samples, and fixes I contribute on GitHub.
           </p>
-          <a class="section-link" href="https://github.com/IEvangelist">
+          <a class="btn section-link" href="https://github.com/IEvangelist">
             View GitHub
             <Icon name="ph:arrow-up-right" aria-hidden="true" />
           </a>
@@ -185,7 +202,8 @@ const credentials = [
 
   <section class="home-section speaking-section">
     <header class="section-heading" data-reveal>
-      <h2 class="section-title">Speaking and community</h2>
+      <p class="kicker kicker--ink">04 / Speaking</p>
+      <h2 class="section-title">Speaking and <span class="hl hl--alt">community</span></h2>
       <p class="lead">
         Talks and conversations about .NET, developer experience, open source, and
         building software.
@@ -217,11 +235,11 @@ const credentials = [
     </div>
 
     <div class="speaking-links" data-reveal>
-      <a class="section-link" href="/speaking">
+      <a class="btn btn--alt section-link" href="/speaking">
         Speaking history
         <Icon name="ph:arrow-right" aria-hidden="true" />
       </a>
-      <a class="section-link" href="/pictures">
+      <a class="btn section-link" href="/pictures">
         View photographs
         <Icon name="ph:arrow-right" aria-hidden="true" />
       </a>
@@ -232,32 +250,13 @@ const credentials = [
 <style>
   .home-section {
     padding-block: var(--section-space);
-    border-top: 1px solid
-      color-mix(in oklab, var(--section-color) 42%, var(--theme-border));
-    --section-color: var(--theme-accent);
-  }
-
-  .writing-section {
-    --section-color: var(--theme-blue);
-  }
-
-  .discovery-section {
-    --section-color: var(--theme-magenta);
-  }
-
-  .activity-section {
-    --section-color: var(--theme-green);
-  }
-
-  .speaking-section {
-    --section-color: var(--theme-yellow);
   }
 
   .section-heading {
     display: grid;
-    gap: 1.25rem;
+    gap: 1.1rem;
     max-width: 54rem;
-    margin-bottom: clamp(3rem, 7vw, 6rem);
+    margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
   }
 
   .section-heading .lead {
@@ -267,7 +266,9 @@ const credentials = [
   .credentials {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    border-bottom: 1px solid var(--theme-border);
+    gap: 1rem;
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    padding: 0 6px 6px 0;
   }
 
   .credentials a {
@@ -275,56 +276,65 @@ const credentials = [
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     gap: 0.75rem;
-    min-height: 7.5rem;
-    padding: 1rem clamp(0.8rem, 2vw, 1.5rem);
-    border-right: 1px solid var(--theme-border);
-    color: var(--theme-foreground);
+    min-height: 5.25rem;
+    padding: 0.85rem 0.9rem;
+    border: var(--border);
+    color: var(--ink);
+    background: var(--paper);
+    box-shadow: var(--shadow-sm);
     text-decoration: none;
+    --credential-color: var(--accent-1);
+    --credential-ink: var(--on-accent-1);
     transition:
-      color var(--duration-fast) var(--ease-out-expo),
+      translate var(--duration-press) var(--ease-snap),
+      box-shadow var(--duration-press) var(--ease-snap),
       background-color var(--duration-fast) var(--ease-out-expo);
-    --credential-color: var(--theme-accent);
-    box-shadow: inset 0 2px 0
-      color-mix(in oklab, var(--credential-color) 72%, transparent);
   }
 
   .credentials a:nth-child(2) {
-    --credential-color: var(--theme-blue);
+    --credential-color: var(--accent-2);
+    --credential-ink: var(--on-accent-2);
   }
 
   .credentials a:nth-child(3) {
-    --credential-color: var(--theme-yellow);
+    --credential-color: var(--accent-3);
+    --credential-ink: var(--on-accent-3);
   }
 
   .credentials a:nth-child(4) {
-    --credential-color: var(--theme-magenta);
+    --credential-color: var(--theme-blue);
+    --credential-ink: var(--paper);
   }
 
   .credentials a:nth-child(5) {
-    --credential-color: var(--theme-green);
-  }
-
-  .credentials a:first-child {
-    padding-left: 0;
-  }
-
-  .credentials a:last-child {
-    padding-right: 0;
-    border-right: 0;
+    --credential-color: var(--ink);
+    --credential-ink: var(--paper);
   }
 
   .credentials a:hover {
-    color: color-mix(in oklab, var(--credential-color) 72%, var(--theme-foreground));
-    background: color-mix(in oklab, var(--credential-color) 9%, transparent);
+    translate: -2px -2px;
+    background: color-mix(in oklab, var(--credential-color) 16%, var(--paper));
+    box-shadow: 7px 7px 0 var(--shadow-color);
+  }
+
+  .credentials a:active {
+    translate: 3px 3px;
+    box-shadow: 1px 1px 0 var(--shadow-color);
   }
 
   .credentials svg {
-    width: 1.35rem;
-    height: 1.35rem;
+    width: 1.25rem;
+    height: 1.25rem;
   }
 
   .credentials a > svg:first-child {
-    color: color-mix(in oklab, var(--credential-color) 76%, var(--theme-foreground));
+    box-sizing: content-box;
+    width: 1.2rem;
+    height: 1.2rem;
+    padding: 0.5rem;
+    border: var(--border-thin);
+    color: var(--credential-ink);
+    background: var(--credential-color);
   }
 
   .credentials span {
@@ -336,61 +346,41 @@ const credentials = [
   .credentials small {
     color: var(--theme-text-muted);
     font-family: var(--font-mono);
-    font-size: var(--text-xs-fluid);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
   .credentials strong {
-    overflow: hidden;
-    font-size: var(--text-sm-fluid);
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.15;
+    word-spacing: 0.12em;
   }
 
   .credential-arrow {
     width: 1rem !important;
     height: 1rem !important;
-    color: var(--theme-text-muted);
   }
 
   .recent-writing {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 2rem;
-    margin-top: clamp(3rem, 7vw, 6rem);
+    gap: 1.5rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
   }
 
   .section-link {
-    display: inline-flex;
-    width: max-content;
-    align-items: center;
-    gap: 0.55rem;
-    margin-top: 2rem;
-    color: var(--theme-foreground);
-    font-weight: 700;
-    text-decoration-color: var(--theme-accent);
-    text-underline-offset: 0.3rem;
-  }
-
-  .section-link:hover {
-    color: var(--theme-accent);
-  }
-
-  .section-link svg {
-    width: 1rem;
-    height: 1rem;
-    transition: transform var(--duration-fast) var(--ease-out-expo);
-  }
-
-  .section-link:hover svg {
-    transform: translateX(0.2rem);
+    margin-top: 2.25rem;
   }
 
   .discovery-grid {
     display: grid;
     grid-template-columns: minmax(14rem, 0.52fr) minmax(0, 1.48fr);
     align-items: start;
-    gap: clamp(2.5rem, 6vw, 6rem);
+    gap: clamp(2rem, 5vw, 4rem);
   }
 
   .discovery-grid--topics-only {
@@ -398,19 +388,20 @@ const credentials = [
   }
 
   .discovery-grid h3 {
-    margin: 0 0 1.5rem;
+    margin: 0 0 1.25rem;
     font-family: var(--font-display);
-    font-size: clamp(1.6rem, 3vw, 2.5rem);
-    letter-spacing: -0.035em;
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
 
   .series-directory {
     position: sticky;
     top: 7rem;
     padding: clamp(1rem, 2vw, 1.5rem);
-    border: 1px solid color-mix(in oklab, var(--theme-magenta) 34%, var(--theme-border));
-    border-radius: var(--radius-panel);
-    background: var(--theme-surface);
+    border: var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow);
   }
 
   .topics-directory {
@@ -420,25 +411,24 @@ const credentials = [
   .activity-section {
     display: grid;
     grid-template-columns: minmax(18rem, 0.72fr) minmax(0, 1.28fr);
-    align-items: end;
-    gap: clamp(3rem, 8vw, 8rem);
-  }
-
-  .activity-copy .ui-label {
-    margin: 0 0 1.5rem;
-    color: var(--theme-accent);
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 6rem);
   }
 
   .activity-copy .lead {
-    margin: 1.5rem 0 0;
+    margin: 1.25rem 0 0;
+  }
+
+  .activity-copy .section-title {
+    margin-top: 1.1rem;
   }
 
   .activity-calendar {
     overflow: hidden;
-    padding: clamp(1rem, 3vw, 2rem);
-    border: 1px solid color-mix(in oklab, var(--theme-green) 38%, var(--theme-border));
-    border-radius: var(--radius-media);
-    background: var(--theme-surface);
+    padding: clamp(1rem, 3vw, 1.75rem);
+    border: var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow);
   }
 
   .activity-calendar :global(#github-activity-calendar) {
@@ -448,25 +438,28 @@ const credentials = [
   .speaking-gallery {
     display: grid;
     grid-template-columns: minmax(0, 1.55fr) minmax(16rem, 0.65fr);
-    grid-template-rows: repeat(2, minmax(13rem, 1fr));
-    gap: 0.75rem;
-    min-height: clamp(36rem, 62vw, 52rem);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    height: clamp(28rem, 44vw, 38rem);
+    padding: 0 10px 10px 0;
   }
 
   .speaking-gallery :global(img) {
     width: 100%;
     height: 100%;
     min-height: 0;
-    border-radius: var(--radius-media);
+    border: var(--border);
+    box-shadow: var(--shadow);
     object-fit: cover;
   }
 
   .speaking-gallery :global(img:first-child) {
     grid-row: 1 / 3;
+    box-shadow: var(--shadow-lg);
   }
 
   .speaking-gallery :global(.speaking-photo--rustic-stage) {
-    object-position: 63% center;
+    object-position: 63% 18%;
   }
 
   .speaking-gallery :global(.speaking-photo--green-stage) {
@@ -480,7 +473,7 @@ const credentials = [
   .speaking-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem 2rem;
+    gap: 1rem 1.25rem;
   }
 
   @media (max-width: 63.99rem) {
@@ -488,17 +481,8 @@ const credentials = [
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .credentials a:nth-child(2n) {
-      border-right: 0;
-    }
-
-    .credentials a:not(:last-child) {
-      border-bottom: 1px solid var(--theme-border);
-    }
-
     .credentials a:last-child {
       grid-column: 1 / -1;
-      padding-left: 0;
     }
 
     .recent-writing {
@@ -514,19 +498,9 @@ const credentials = [
       grid-template-columns: 1fr;
     }
 
-    .credentials a,
-    .credentials a:first-child,
-    .credentials a:nth-child(2),
-    .credentials a:last-child {
-      min-height: 5.5rem;
-      padding-inline: 0;
-      border-right: 0;
-      border-bottom: 1px solid var(--theme-border);
-    }
-
     .speaking-gallery {
       grid-template-rows: repeat(3, 18rem);
-      min-height: auto;
+      height: auto;
     }
 
     .speaking-gallery :global(img:first-child) {
