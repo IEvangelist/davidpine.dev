@@ -88,6 +88,7 @@ const featuredQuote =
       />
     </div>
     <div class="bio-copy" data-reveal style="--reveal-delay: 90ms">
+      <p class="kicker">~/bio</p>
       <h2 class="section-title">Bio</h2>
       <p>
         David Pine is a member of the <strong>Aspire team at Microsoft</strong>, where he
@@ -118,6 +119,7 @@ const featuredQuote =
 
   <section class="about-section tech-section">
     <header data-reveal>
+      <p class="kicker kicker--alt">~/stack</p>
       <h2 class="section-title">Tech stack</h2>
       <p class="lead">
         Languages, platforms, tools, and frameworks I have worked with across projects and
@@ -129,7 +131,7 @@ const featuredQuote =
 
   <section class="about-section proof-section">
     <div class="proof-copy" data-reveal>
-      <p class="ui-label">Open source</p>
+      <p class="kicker">~/open-source</p>
       <h2 class="section-title">GitHub contributions</h2>
       <p class="lead">
         Consider <a href="https://github.com/sponsors/IEvangelist"
@@ -172,7 +174,7 @@ const featuredQuote =
 
   <section class="about-section testimonials-section">
     <header class="testimonial-intro" data-reveal>
-      <span class="quote-mark" aria-hidden="true">“</span>
+      <p class="kicker kicker--ink">~/testimonials</p>
       <h2 class="section-title">What people are saying</h2>
       <p class="lead">Feedback from people I have worked with and learned alongside.</p>
     </header>
@@ -234,27 +236,38 @@ const featuredQuote =
   .origin-copy a,
   .bio-copy a,
   .proof-copy a {
-    color: inherit;
-    text-decoration-color: var(--theme-accent);
-    text-underline-offset: 0.22rem;
+    color: var(--theme-link);
+    font-weight: 600;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .origin-copy a:hover,
+  .bio-copy a:hover,
+  .proof-copy a:hover {
+    color: var(--on-accent-3);
+    background: var(--accent-3);
+    text-decoration: none;
   }
 
   .origin-media {
-    min-height: clamp(32rem, 58vw, 48rem);
+    height: clamp(30rem, 52vw, 44rem);
     overflow: hidden;
-    border-radius: var(--radius-media);
+    border: var(--border);
+    background: var(--accent-3);
+    box-shadow: var(--shadow-lg);
   }
 
   .origin-media :global(img) {
     width: 100%;
     height: 100%;
-    min-height: inherit;
     object-fit: cover;
+    object-position: 60% 30%;
   }
 
   .about-section {
     padding-block: var(--section-space);
-    border-top: 1px solid var(--theme-border);
+    border-top: var(--rule-dashed);
   }
 
   .bio-section {
@@ -266,14 +279,16 @@ const featuredQuote =
   }
 
   .book-media :global(img) {
-    width: min(100%, 25rem);
-    max-height: 38rem;
+    width: min(100%, 24rem);
+    max-height: 36rem;
+    border: var(--border);
+    box-shadow: var(--shadow-lg);
     object-fit: contain;
-    filter: drop-shadow(0 1.5rem 2rem var(--theme-shadow));
+    rotate: -2deg;
   }
 
   .bio-copy h2 {
-    margin-bottom: 2rem;
+    margin: 1rem 0 2rem;
   }
 
   .tech-section {
@@ -297,9 +312,8 @@ const featuredQuote =
     gap: clamp(2rem, 6vw, 6rem);
   }
 
-  .proof-copy .ui-label {
-    margin: 0 0 1.5rem;
-    color: var(--theme-accent);
+  .proof-copy .section-title {
+    margin-top: 1rem;
   }
 
   .proof-copy .lead {
@@ -308,10 +322,10 @@ const featuredQuote =
 
   .calendar-panel {
     overflow: hidden;
-    padding: clamp(1rem, 3vw, 2rem);
-    border: 1px solid var(--theme-border);
-    border-radius: var(--radius-media);
-    background: var(--theme-surface);
+    padding: clamp(1rem, 3vw, 1.75rem);
+    border: var(--border);
+    background: var(--paper);
+    box-shadow: var(--shadow);
   }
 
   .calendar-panel :global(#github-activity-calendar) {
@@ -322,21 +336,28 @@ const featuredQuote =
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top: 1px solid var(--theme-border);
+    gap: 1.5rem;
+    padding: 0 6px 6px 0;
   }
 
   .profile-links a {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1rem;
     padding: 1.25rem;
-    border-right: 1px solid var(--theme-border);
-    color: var(--theme-foreground);
+    border: var(--border);
+    color: var(--ink);
+    background: var(--paper);
+    box-shadow: var(--shadow);
     font-family: var(--font-display);
-    font-size: clamp(1.35rem, 3vw, 2.2rem);
-    font-weight: 600;
-    letter-spacing: -0.03em;
+    font-size: clamp(1.35rem, 2.6vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
     text-decoration: none;
+    transition:
+      translate var(--duration-press) var(--ease-snap),
+      box-shadow var(--duration-press) var(--ease-snap);
   }
 
   .profile-links a > span {
@@ -359,13 +380,9 @@ const featuredQuote =
     object-position: left center;
   }
 
-  .profile-links a:last-child {
-    border-right: 0;
-  }
-
   .profile-links a:hover {
-    color: var(--theme-accent);
-    background: var(--theme-accent-soft);
+    translate: -2px -2px;
+    box-shadow: var(--shadow-hover);
   }
 
   .profile-links svg {
@@ -391,42 +408,33 @@ const featuredQuote =
     margin: 0;
   }
 
-  .quote-mark {
-    width: max-content;
-    height: 0.72em;
-    overflow: hidden;
-    color: var(--theme-accent);
-    font-family: var(--font-display);
-    font-size: clamp(5rem, 10vw, 9rem);
-    font-weight: 600;
-    line-height: 1;
-  }
-
   .testimonial-story {
     min-width: 0;
   }
 
   .featured-quote {
-    max-width: 32ch;
-    margin: 0 0 clamp(3rem, 7vw, 6rem);
-    padding: 0;
-    border: 0;
-    color: var(--theme-heading1);
-    background: none;
+    max-width: none;
+    margin: 0 0 clamp(2.5rem, 5vw, 4rem);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border: var(--border);
+    color: var(--paper);
+    background: var(--ink);
+    box-shadow: 10px 10px 0 var(--accent-1);
     font-family: var(--font-display);
-    font-size: clamp(1.75rem, 3.2vw, 3rem);
-    font-weight: 500;
-    line-height: 1.08;
-    letter-spacing: -0.04em;
+    font-size: clamp(1.6rem, 2.8vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    word-spacing: 0.12em;
     text-wrap: balance;
   }
 
   .quote-archive {
-    border-bottom: 1px solid var(--theme-border);
+    border-bottom: var(--rule-dashed);
   }
 
   .quote-archive details {
-    border-top: 1px solid color-mix(in oklab, var(--quote-color) 40%, var(--theme-border));
+    border-top: var(--rule-dashed);
   }
 
   .quote-archive summary {
@@ -492,11 +500,6 @@ const featuredQuote =
 
     .profile-links {
       grid-template-columns: 1fr;
-    }
-
-    .profile-links a {
-      border-right: 0;
-      border-bottom: 1px solid var(--theme-border);
     }
 
     .testimonial-intro {

@@ -838,9 +838,21 @@
 .spatial-gallery--media .spatial-gallery__card {
   height: var(--gallery-card-height);
   aspect-ratio: 16 / 9;
-  box-shadow:
-    inset 0 1px 0 color-mix(in oklab, white 28%, transparent),
-    0 32px 80px color-mix(in oklab, var(--theme-foreground) 16%, transparent);
+  border: var(--border);
+  border-radius: 0;
+  box-shadow: var(--shadow);
+}
+
+.spatial-gallery--media .spatial-gallery__item[data-active] .spatial-gallery__card {
+  box-shadow: 10px 10px 0 var(--accent-1);
+}
+
+.spatial-gallery--media .spatial-gallery__card::after {
+  display: none;
+}
+
+.spatial-gallery--media .spatial-gallery__stage::before {
+  display: none;
 }
 
 .spatial-gallery--media .spatial-gallery__inline-player {
@@ -889,10 +901,9 @@
   align-content: center;
   min-height: clamp(3.35rem, 4.5cqw, 3.75rem);
   gap: 0.24rem;
-  border-top: 1px solid color-mix(in oklab, var(--theme-border) 70%, transparent);
-  background: var(--theme-overlay-surface);
+  border-top: var(--border);
+  background: var(--paper);
   padding: 0.7rem clamp(4.25rem, 8cqw, 5.5rem) 0.78rem clamp(0.9rem, 2vw, 1.25rem);
-  backdrop-filter: blur(12px);
 }
 
 .spatial-gallery--media .spatial-gallery__copy > * {
@@ -914,15 +925,18 @@
 .spatial-gallery--media .spatial-gallery__copy h3 {
   max-width: 42ch;
   overflow: hidden;
-  color: var(--theme-overlay-accent);
+  color: var(--ink);
   font-size: clamp(0.92rem, 1.55cqw, 1.2rem);
+  font-weight: 700;
+  word-spacing: 0.1em;
   line-height: 1.16;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .spatial-gallery--media .spatial-gallery__copy > span {
-  color: var(--theme-overlay-accent);
+  color: var(--theme-text-muted);
+  font-family: var(--font-mono);
 }
 
 .spatial-gallery--media .spatial-gallery__copy p {
@@ -981,10 +995,11 @@
   box-sizing: content-box;
   width: 1rem;
   height: 1rem;
-  border: 1px solid color-mix(in oklab, var(--theme-accent) 76%, transparent);
-  border-radius: 50%;
-  background: var(--theme-accent);
-  box-shadow: 0 8px 24px color-mix(in oklab, var(--theme-accent) 26%, transparent);
+  border: var(--border-thin);
+  border-radius: 0;
+  color: var(--on-accent-1);
+  background: var(--accent-1);
+  box-shadow: 3px 3px 0 var(--shadow-color);
   padding: 0.62rem;
   transition: transform 180ms var(--ease-out-expo);
 }
