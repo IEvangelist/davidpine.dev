@@ -31,13 +31,16 @@ const {
       transform var(--duration-fast) var(--ease-out-expo);
   }
 
-  a:hover,
-  a[aria-current] {
-    color: var(--theme-accent);
+  a:hover {
+    color: var(--ink);
     transform: translateX(0.2rem);
   }
 
   a[aria-current] {
+    margin-left: -0.4rem;
+    padding: 0.1rem 0.4rem;
+    color: var(--paper);
+    background: var(--ink);
     font-weight: 700;
   }
 </style>

@@ -35,15 +35,17 @@ const { avatarImage } = Astro.props
     max-width: var(--content-medium);
     margin: var(--section-space) auto 0;
     padding: clamp(1.25rem, 4vw, 2.5rem);
-    border: 1px solid var(--theme-border);
-    border-radius: var(--radius-media);
-    background: var(--theme-surface);
+    border: var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow);
   }
 
   .author-avatar {
     width: 7rem;
     aspect-ratio: 1;
-    border-radius: 50%;
+    border: var(--border);
+    background: var(--accent-3);
+    box-shadow: 4px 4px 0 var(--accent-1);
     object-fit: cover;
   }
 

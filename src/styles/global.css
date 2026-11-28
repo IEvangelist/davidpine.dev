@@ -815,14 +815,14 @@ button {
     font-size: var(--text-h2-fluid);
 
     &::before {
-      margin-right: 0.35em;
-      color: var(--accent-1);
+      margin-right: 0.4em;
+      color: color-mix(in oklab, var(--accent-1) 75%, var(--paper));
       content: '##';
       font-family: var(--font-mono);
-      font-size: 0.6em;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      vertical-align: 0.18em;
+      font-size: 0.42em;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      vertical-align: 0.32em;
     }
 
     .heading-anchor svg {

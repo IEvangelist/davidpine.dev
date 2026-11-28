@@ -112,11 +112,12 @@ const articleLink = samePage ? `#${post.id}` : `/posts/${post.id}`
   }
 
   .post-media :global(img) {
-    width: auto;
+    width: 100%;
     max-width: 100%;
-    height: auto;
+    height: 100%;
     max-height: 100%;
-    object-fit: contain;
+    object-fit: cover;
+    object-position: center top;
     transition: transform 700ms var(--ease-out-expo);
   }
 

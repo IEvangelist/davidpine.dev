@@ -207,9 +207,9 @@ const socialCardUrl = new URL(`/social-cards/${post.id}.png`, Astro.site).href
     margin: 0.5rem 0 0;
     font-family: var(--font-display);
     font-size: var(--text-h1-fluid);
-    font-weight: 600;
-    line-height: 0.9;
-    letter-spacing: -0.03em;word-spacing: 0.08em;
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 
@@ -226,9 +226,9 @@ const socialCardUrl = new URL(`/social-cards/${post.id}.png`, Astro.site).href
     display: grid;
     place-items: center;
     overflow: hidden;
-    padding: clamp(0.5rem, 1.5vw, 1rem);
-    border-radius: var(--radius-media);
-    background: var(--theme-surface);
+    border: var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
   }
 
   .article-cover :global(img) {
@@ -265,10 +265,15 @@ const socialCardUrl = new URL(`/social-cards/${post.id}.png`, Astro.site).href
     gap: 0.35rem 1rem;
     max-width: var(--content-reading);
     margin: var(--section-space) auto 0;
-    padding: 1.25rem 0;
-    border-block: 1px solid var(--theme-border);
-    color: var(--theme-foreground);
+    padding: 1.25rem 1.5rem;
+    border: var(--border);
+    color: var(--ink);
+    background: var(--paper);
+    box-shadow: var(--shadow);
     text-decoration: none;
+    transition:
+      translate var(--duration-press) var(--ease-snap),
+      box-shadow var(--duration-press) var(--ease-snap);
   }
 
   .series-next span {
@@ -295,7 +300,8 @@ const socialCardUrl = new URL(`/social-cards/${post.id}.png`, Astro.site).href
   }
 
   .series-next:hover {
-    color: var(--theme-accent);
+    translate: -2px -2px;
+    box-shadow: var(--shadow-hover);
   }
 
   .series-next:hover svg {
@@ -308,12 +314,13 @@ const socialCardUrl = new URL(`/social-cards/${post.id}.png`, Astro.site).href
     max-width: var(--content-medium);
     margin: var(--section-space) auto 0;
     padding-top: clamp(3rem, 6vw, 5rem);
-    border-top: 1px solid var(--theme-border);
+    border-top: var(--rule-dashed);
   }
 
   .related-grid {
     display: grid;
-    gap: clamp(1.5rem, 4vw, 3rem);
+    gap: clamp(1.25rem, 3vw, 2rem);
+    padding: 0 6px 6px 0;
   }
 
   .related-grid--1 {
@@ -340,9 +347,9 @@ const socialCardUrl = new URL(`/social-cards/${post.id}.png`, Astro.site).href
     width: 100%;
     min-height: 12rem;
     padding: clamp(0.75rem, 2.5vw, 2rem);
-    border: 1px solid var(--theme-border);
-    border-radius: var(--radius-panel);
-    background: var(--theme-surface);
+    border: var(--border);
+    background: var(--paper);
+    box-shadow: var(--shadow);
   }
 
   .comments-panel :global(.giscus) {
