@@ -6,17 +6,18 @@ import heroPhoto from '~/assets/pics/111.jpg'
 
 interface Props {
   avatarImage?: FrontmatterImage
-  stats?: Array<{ label: string; value: number }>
 }
 
-const { avatarImage, stats = [] } = Astro.props
+const { avatarImage } = Astro.props
 ---
 
 <section class="home-hero">
   <div class="hero-copy">
-    <p class="kicker kicker--ink hero-step">Software engineer / Author / Speaker</p>
+    <p class="kicker kicker--ink hero-step">whoami: engineer, author, speaker</p>
     <h1 class="hero-title hero-step">
-      Software <span class="hl">in practice.</span>
+      Changing the world, <span class="hl">one line of code</span> at a time.<span
+        class="cursor"
+        aria-hidden="true"></span>
     </h1>
     <p class="hero-lead hero-step">
       I work on Aspire at Microsoft, maintain open-source projects, and write about .NET,
@@ -33,6 +34,10 @@ const { avatarImage, stats = [] } = Astro.props
 
   <div class="hero-media">
     <figure class="hero-photo">
+      <div class="win-bar">
+        <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>~/talks/on-stage.jpg</span>
+      </div>
       <Image
         priority
         src={heroPhoto}
@@ -40,24 +45,7 @@ const { avatarImage, stats = [] } = Astro.props
         widths={[640, 960, 1280]}
         sizes="(max-width: 768px) 100vw, 46vw"
       />
-      <figcaption class="kicker kicker--alt">Live on stage</figcaption>
     </figure>
-
-    {
-      stats.length > 0 && (
-        <aside class="hero-proof" aria-label="By the numbers" data-tilt>
-          <p class="proof-title">By the numbers</p>
-          <dl>
-            {stats.map((stat) => (
-              <div>
-                <dt>{stat.label}</dt>
-                <dd data-count-up>{stat.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </aside>
-      )
-    }
   </div>
 </section>
 
@@ -95,20 +83,22 @@ const { avatarImage, stats = [] } = Astro.props
   }
 
   .hero-title {
-    max-width: 10ch;
+    max-width: 15ch;
     margin: clamp(1.25rem, 3vw, 2rem) 0 0;
     color: var(--ink);
     font-family: var(--font-display);
-    font-size: clamp(3.4rem, 7.4vw, 7.25rem);
+    font-size: clamp(2.8rem, 5.6vw, 5.75rem);
     font-weight: 700;
-    line-height: 1;
+    line-height: 1.04;
     letter-spacing: -0.03em;
     word-spacing: 0.14em;
     text-wrap: balance;
   }
 
-  .hero-title .hl {
-    white-space: nowrap;
+  .hero-title .cursor {
+    width: 0.3em;
+    height: 0.78em;
+    margin-left: 0.1em;
   }
 
   .hero-lead {
@@ -130,7 +120,7 @@ const { avatarImage, stats = [] } = Astro.props
   .hero-media {
     position: relative;
     min-width: 0;
-    padding: 0 0 clamp(4rem, 8vw, 6rem) clamp(1.5rem, 4vw, 3rem);
+    padding: 0 10px 10px 0;
   }
 
   .hero-photo {
@@ -154,75 +144,6 @@ const { avatarImage, stats = [] } = Astro.props
     top: -1rem;
     right: 1.25rem;
     rotate: 3deg;
-  }
-
-  .hero-proof {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: min(19rem, 72%);
-    padding: 1.1rem 1.25rem;
-    border: var(--border);
-    background:
-      repeating-linear-gradient(
-        45deg,
-        transparent 0 22px,
-        color-mix(in oklab, var(--accent-2) 12%, transparent) 22px 23px
-      ),
-      var(--paper);
-    box-shadow: var(--shadow);
-    rotate: -2deg;
-  }
-
-  .proof-title {
-    margin: 0 0 0.35rem;
-    color: var(--theme-text-muted);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .hero-proof dl {
-    margin: 0;
-  }
-
-  .hero-proof dl > div {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.55rem 0;
-    border-bottom: var(--rule-dashed);
-  }
-
-  .hero-proof dl > div:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
-  }
-
-  .hero-proof dt {
-    color: var(--theme-text-muted);
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-
-  .hero-proof dd {
-    margin: 0;
-    color: var(--ink);
-    font-family: var(--font-display);
-    font-size: 2rem;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
-  }
-
-  .hero-proof dl > div:first-child dd {
-    color: var(--accent-1);
   }
 
   .home-intro {
@@ -262,8 +183,7 @@ const { avatarImage, stats = [] } = Astro.props
 
   @media (prefers-reduced-motion: no-preference) {
     .hero-step,
-    .hero-photo,
-    .hero-proof {
+    .hero-photo {
       animation: hero-in 600ms var(--ease-out-expo) both;
     }
 
@@ -281,10 +201,6 @@ const { avatarImage, stats = [] } = Astro.props
 
     .hero-photo {
       animation-delay: 160ms;
-    }
-
-    .hero-proof {
-      animation-delay: 300ms;
     }
 
     @keyframes hero-in {
@@ -317,11 +233,7 @@ const { avatarImage, stats = [] } = Astro.props
     }
 
     .hero-title {
-      font-size: clamp(3rem, 15vw, 4.6rem);
-    }
-
-    .hero-media {
-      padding-left: 0.75rem;
+      font-size: clamp(2.4rem, 11vw, 3.6rem);
     }
 
     .hero-photo :global(img) {

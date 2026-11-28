@@ -10,6 +10,7 @@ import ThemeToneLoader from '~/components/ThemeToneLoader.astro'
 import PointerEffects from '~/components/PointerEffects.astro'
 import siteConfig from '~/site.config'
 import { pick, resolveThemeColorStyles } from '~/utils'
+import { isSignatureTheme, signatureAccents } from '~/themes/signature'
 import crypto from 'crypto'
 import Color from 'color'
 
@@ -168,9 +169,18 @@ for (const [themeId, themeStyles] of Object.entries(resolvedThemes)) {
       )
   }
   const onAccent = pickOnColor(relevantStyles.accent)
-  // Secondary and tertiary fills for the brutalist palette (teal-ish and yellow-ish).
-  const accent2 = relevantStyles.cyan ?? relevantStyles.green ?? relevantStyles.accent
-  const accent3 = relevantStyles.yellow ?? relevantStyles.heading2 ?? relevantStyles.accent
+  // Secondary and tertiary fills for the brutalist palette (cyan-ish and yellow-ish by default).
+  const signatureAccent = isSignatureTheme(themeId) ? signatureAccents[themeId] : undefined
+  const accent2 =
+    signatureAccent?.accent2 ??
+    relevantStyles.cyan ??
+    relevantStyles.green ??
+    relevantStyles.accent
+  const accent3 =
+    signatureAccent?.accent3 ??
+    relevantStyles.yellow ??
+    relevantStyles.heading2 ??
+    relevantStyles.accent
   const isDark = Color(relevantStyles.background).isDark()
   // Hard offset shadows: ink on light themes, a deep accent glow on dark ones.
   const hardShadow = isDark

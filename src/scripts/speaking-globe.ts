@@ -228,7 +228,7 @@ class SpeakingGlobeElement extends HTMLElement {
 
       const colors = this.readThemeColors()
       this.surfaceMaterial = new THREE.MeshPhongMaterial({
-        color: colors.accent,
+        color: colors.surface,
         depthWrite: true,
         opacity: 0.24,
         shininess: 64,
@@ -236,7 +236,7 @@ class SpeakingGlobeElement extends HTMLElement {
         transparent: true,
       })
       this.atmosphereMaterial = new THREE.MeshBasicMaterial({
-        color: colors.accent,
+        color: colors.surface,
         depthWrite: false,
         opacity: 0.11,
         side: THREE.BackSide,
@@ -274,7 +274,7 @@ class SpeakingGlobeElement extends HTMLElement {
       this.world.add(this.createStops())
 
       this.scene.add(new THREE.AmbientLight(colors.foreground, 1.1))
-      const keyLight = new THREE.DirectionalLight(colors.accent, 2.4)
+      const keyLight = new THREE.DirectionalLight(colors.surface, 2.4)
       keyLight.position.set(-2.5, 3, 4)
       this.scene.add(keyLight)
 
@@ -721,6 +721,10 @@ class SpeakingGlobeElement extends HTMLElement {
     const THREE = this.three!
     return {
       accent: new THREE.Color(this.resolveCssColor('--theme-accent', '#37a7a9')),
+      // The globe body uses the secondary accent so event dots (primary accent) stand out.
+      surface: new THREE.Color(
+        this.resolveCssColor('--theme-accent-2', this.resolveCssColor('--theme-accent', '#37a7a9')),
+      ),
       foreground: new THREE.Color(this.resolveCssColor('--theme-foreground', '#e8e6df')),
     }
   }
@@ -749,8 +753,8 @@ class SpeakingGlobeElement extends HTMLElement {
     }
 
     const colors = this.readThemeColors()
-    this.surfaceMaterial?.color.copy(colors.accent)
-    this.atmosphereMaterial?.color.copy(colors.accent)
+    this.surfaceMaterial?.color.copy(colors.surface)
+    this.atmosphereMaterial?.color.copy(colors.surface)
     this.gridMaterial?.color.copy(colors.foreground)
     this.mapMaterial?.color.copy(colors.foreground)
     this.coastMaterial?.color.copy(colors.foreground)

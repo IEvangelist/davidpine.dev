@@ -35,6 +35,20 @@ const statusId = `${id}-status`
 const imageSizes =
   variant === 'media' ? '(max-width: 767px) 88vw, 64vw' : '(max-width: 767px) 82vw, 58vw'
 const mediaMajorTickIndexes = new Set<number>()
+// Speaking ticks mark every new year, but only label years at least three ticks apart.
+const speakingLabelIndexes = new Set<number>()
+
+if (variant === 'speaking') {
+  let lastLabelIndex = -3
+  items.forEach((item, index) => {
+    const tickLabel = item.tickLabel ?? item.meta
+    const previousLabel = index > 0 ? (items[index - 1].tickLabel ?? items[index - 1].meta) : undefined
+    if ((index === 0 || tickLabel !== previousLabel) && index - lastLabelIndex >= 3) {
+      speakingLabelIndexes.add(index)
+      lastLabelIndex = index
+    }
+  })
+}
 
 if (variant === 'media') {
   let previousLabel: string | undefined
@@ -339,7 +353,7 @@ if (variant === 'media') {
               aria-current={index === initialIndex ? 'true' : undefined}
             >
               <span class="spatial-gallery__tick-mark" aria-hidden="true" />
-              {isMajorTick && (
+              {isMajorTick && (variant !== 'speaking' || speakingLabelIndexes.has(index)) && (
                 <span class="spatial-gallery__tick-label" aria-hidden="true">
                   {tickLabel}
                 </span>

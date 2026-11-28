@@ -14,7 +14,6 @@ import photoStage from '~/assets/pics/70.jpg'
 import photoConference from '~/assets/pics/128.jpg'
 import photoCommunity from '~/assets/pics/60.jpg'
 import { dometrain } from '~/data/dometrain'
-import { speakingEvents } from '~/data/speaking'
 
 const home = await getCollection('home')
 let HomeContent
@@ -33,20 +32,6 @@ const newestPosts = [...sortedPosts].reverse()
 const [featuredPost, ...recentPosts] = newestPosts.slice(0, 4)
 const postsHaveTags = sortedPosts.some((post) => post.data.tags?.length)
 const postsHaveSeries = sortedPosts.some((post) => post.data.series)
-const firstPostYear = Math.min(...sortedPosts.map((post) => post.data.published.getFullYear()))
-const heroStats = [
-  { label: 'Articles', value: sortedPosts.length },
-  { label: 'Talks given', value: speakingEvents.filter((e) => e.status === 'past').length },
-  {
-    label: 'Cities',
-    value: new Set(
-      speakingEvents
-        .map((e) => e.location && `${e.location.city}|${e.location.region ?? e.location.country}`)
-        .filter(Boolean),
-    ).size,
-  },
-  { label: 'Years writing', value: new Date().getFullYear() - firstPostYear },
-]
 
 const credentials = [
   {
@@ -87,7 +72,7 @@ const credentials = [
 <Layout>
   {
     HomeContent && (
-      <HomeBanner avatarImage={homeAvatarImage} stats={heroStats}>
+      <HomeBanner avatarImage={homeAvatarImage}>
         <HomeContent />
       </HomeBanner>
     )
@@ -120,7 +105,7 @@ const credentials = [
     featuredPost && (
       <section class="home-section writing-section">
         <header class="section-heading" data-reveal>
-          <p class="kicker kicker--accent">01 / Writing</p>
+          <p class="kicker kicker--accent">~/writing</p>
           <h2 class="section-title">Latest <span class="hl hl--sun">writing</span></h2>
           <p class="lead">
             Articles on .NET, Aspire, AI, and the web, grounded in real projects.
@@ -147,7 +132,7 @@ const credentials = [
     (postsHaveSeries || postsHaveTags) && (
       <section class="home-section discovery-section">
         <header class="section-heading" data-reveal>
-          <p class="kicker kicker--alt">02 / Topics</p>
+          <p class="kicker kicker--alt">~/topics</p>
           <h2 class="section-title">Browse by topic</h2>
           <p class="lead">
             {postsHaveSeries
@@ -183,7 +168,7 @@ const credentials = [
     homeGithubCalendar && (
       <section class="home-section activity-section">
         <div class="activity-copy" data-reveal>
-          <p class="kicker">03 / Open source</p>
+          <p class="kicker">~/open-source</p>
           <h2 class="section-title">Open‑source work</h2>
           <p class="lead">
             Explore the code, documentation, samples, and fixes I contribute on GitHub.
@@ -202,7 +187,7 @@ const credentials = [
 
   <section class="home-section speaking-section">
     <header class="section-heading" data-reveal>
-      <p class="kicker kicker--ink">04 / Speaking</p>
+      <p class="kicker kicker--ink">~/speaking</p>
       <h2 class="section-title">Speaking and <span class="hl hl--alt">community</span></h2>
       <p class="lead">
         Talks and conversations about .NET, developer experience, open source, and

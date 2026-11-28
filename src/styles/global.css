@@ -140,12 +140,17 @@
   --border-w: 3px;
   --border: var(--border-w) solid var(--ink);
   --border-thin: 2px solid var(--ink);
-  --rule-dashed: 2px dashed color-mix(in oklab, var(--ink) 70%, transparent);
+  --rule-dashed: 2px dotted color-mix(in oklab, var(--ink) 55%, transparent);
   --shadow-sm: 4px 4px 0 var(--shadow-color);
   --shadow: 6px 6px 0 var(--shadow-color);
   --shadow-lg: 10px 10px 0 var(--shadow-color);
   --shadow-hover: 8px 8px 0 var(--shadow-color);
-  --dot-color: color-mix(in oklab, var(--theme-accent) 16%, transparent);
+  /* Engineering-pad graph paper, kept faint: a single quiet grid. */
+  --grid-tint: color-mix(in oklab, var(--accent-3) 45%, var(--ink));
+  --grid-line: color-mix(in oklab, var(--grid-tint) 4.5%, transparent);
+  --graph-paper:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 40px 40px;
 
   --page-gutter: clamp(1rem, 4vw, 4.5rem);
   --section-space: clamp(3.5rem, 7vw, 6.5rem);
@@ -214,9 +219,7 @@ body {
   font-size-adjust: from-font;
   line-height: 1.65;
   letter-spacing: -0.012em;
-  background-color: var(--paper);
-  background-image: radial-gradient(var(--dot-color) 1px, transparent 1.6px);
-  background-size: 22px 22px;
+  background: var(--graph-paper), var(--paper);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -237,7 +240,7 @@ body.dialog-open {
   font-family: var(--font-mono);
   font-weight: 700;
   text-decoration: none;
-  text-transform: uppercase;
+
   transform: translateY(-150%);
   transition: transform var(--duration-fast) var(--ease-out-expo);
 }
@@ -326,60 +329,122 @@ body.dialog-open {
   text-transform: uppercase;
 }
 
-/* Kicker: a small labelled flag above section titles. */
+/* Kicker: a terminal prompt line above section titles, e.g. "❯ ~/writing". */
 .kicker {
   display: inline-flex;
   width: max-content;
+  max-width: 100%;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.28rem 0.6rem;
+  gap: 0.55rem;
+  padding: 0.3rem 0.65rem;
   border: var(--border-thin);
-  color: var(--on-accent-3);
-  background: var(--accent-3);
-  box-shadow: 3px 3px 0 var(--shadow-color);
+  color: var(--ink);
+  background: var(--paper);
   font-family: var(--font-mono);
   font-size: var(--text-xs-fluid);
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
   line-height: 1.2;
-  text-transform: uppercase;
+  --kicker-caret: var(--accent-1);
+}
+
+.kicker::before {
+  color: var(--kicker-caret);
+  content: '\276F';
 }
 
 .kicker--accent {
-  color: var(--on-accent-1);
-  background: var(--accent-1);
+  --kicker-caret: var(--accent-1);
 }
 
 .kicker--alt {
-  color: var(--on-accent-2);
-  background: var(--accent-2);
+  --kicker-caret: var(--accent-2);
 }
 
 .kicker--ink {
   color: var(--paper);
   background: var(--ink);
+  --kicker-caret: var(--accent-3);
 }
 
-/* Highlighter mark behind display text. */
+/* Reverse-video selection behind display text, with an accent offset. */
 .hl {
-  padding: 0 0.14em;
-  color: var(--on-accent-1);
-  background-image: linear-gradient(var(--accent-1), var(--accent-1));
-  background-repeat: no-repeat;
-  background-position: left 58%;
-  background-size: 100% 0.86em;
+  padding: 0 0.12em;
+  color: var(--paper);
+  background: var(--ink);
+  box-shadow: 0.07em 0.07em 0 var(--accent-1);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
 
 .hl--alt {
-  color: var(--on-accent-2);
-  background-image: linear-gradient(var(--accent-2), var(--accent-2));
+  box-shadow: 0.07em 0.07em 0 var(--accent-2);
 }
 
 .hl--sun {
-  color: var(--on-accent-3);
-  background-image: linear-gradient(var(--accent-3), var(--accent-3));
+  box-shadow: 0.07em 0.07em 0 var(--accent-3);
+}
+
+/* Blinking block cursor. */
+.cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.95em;
+  margin-left: 0.08em;
+  background: var(--accent-1);
+  vertical-align: -0.08em;
+  animation: cursor-blink 1.1s steps(1, end) infinite;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Window title bar: three status squares plus a mono path. */
+.win-bar {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.7rem;
+  border-bottom: var(--border);
+  color: var(--ink);
+  background: color-mix(in oklab, var(--paper) 82%, var(--ink));
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.win-bar > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.win-dots {
+  display: inline-flex;
+  flex: none;
+  gap: 0.3rem;
+}
+
+.win-dots i {
+  display: block;
+  width: 0.62rem;
+  height: 0.62rem;
+  border: 2px solid var(--ink);
+  background: var(--accent-1);
+}
+
+.win-dots i:nth-child(2) {
+  background: var(--accent-2);
+}
+
+.win-dots i:nth-child(3) {
+  background: var(--accent-3);
 }
 
 /* Brutalist surface: ink border, hard offset shadow. */
@@ -422,10 +487,9 @@ body.dialog-open {
   font-family: var(--font-mono);
   font-size: var(--text-sm-fluid);
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   line-height: 1;
   text-decoration: none;
-  text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
   transition:
@@ -537,7 +601,7 @@ a.button {
   font-family: var(--font-mono);
   font-weight: 700;
   text-decoration: none;
-  text-transform: uppercase;
+
   transition:
     translate var(--duration-press) var(--ease-snap),
     box-shadow var(--duration-press) var(--ease-snap),
@@ -745,21 +809,20 @@ button {
 
   h2 {
     margin-top: clamp(3.5rem, 7vw, 5.5rem);
-    padding-bottom: 0.4rem;
-    border-bottom: var(--border);
+    padding-bottom: 0.5rem;
+    border-bottom: var(--rule-dashed);
     color: var(--theme-heading2);
     font-size: var(--text-h2-fluid);
 
     &::before {
-      display: inline-block;
-      width: 0.62em;
-      height: 0.62em;
-      margin-right: 0.4em;
-      border: var(--border-thin);
-      background: var(--accent-1);
-      box-shadow: 3px 3px 0 var(--shadow-color);
-      content: '';
-      vertical-align: 0.04em;
+      margin-right: 0.35em;
+      color: var(--accent-1);
+      content: '##';
+      font-family: var(--font-mono);
+      font-size: 0.6em;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      vertical-align: 0.18em;
     }
 
     .heading-anchor svg {
@@ -867,7 +930,7 @@ button {
     font-family: var(--font-mono);
     font-weight: 700;
     text-align: center;
-    text-transform: uppercase;
+
     transition:
       translate var(--duration-press) var(--ease-snap),
       box-shadow var(--duration-press) var(--ease-snap),
@@ -954,30 +1017,29 @@ button {
   blockquote {
     @apply relative my-8 pl-10 pr-5 py-6;
     border: var(--border);
-    background: color-mix(in oklab, var(--accent-2) 14%, var(--paper));
+    background: color-mix(in oklab, var(--accent-2) 10%, var(--paper));
     box-shadow: var(--shadow-sm);
     color: var(--ink);
     font-size: 1.04em;
 
     &::before {
-      content: '\201C';
+      content: '>';
       position: absolute;
       left: -0.9rem;
-      top: -1.1rem;
+      top: -1rem;
       display: grid;
-      width: 2.4rem;
-      height: 2.4rem;
+      width: 2.1rem;
+      height: 2.1rem;
       place-items: center;
       border: var(--border-thin);
-      color: var(--on-accent-1);
-      background: var(--accent-1);
-      box-shadow: 3px 3px 0 var(--shadow-color);
-      font-family: var(--font-display);
-      font-size: 2rem;
+      color: var(--paper);
+      background: var(--ink);
+      box-shadow: 3px 3px 0 var(--accent-2);
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
       font-weight: 700;
       font-style: normal;
       line-height: 1;
-      padding-top: 0.55rem;
     }
 
     & > *:first-child {
@@ -1326,6 +1388,19 @@ button {
 
   .site-shell {
     padding-inline: 1rem;
+  }
+
+  /* Code blocks run edge to edge on phones so long lines get every pixel. */
+  .prose div.expressive-code {
+    width: calc(100% + 2rem);
+    max-width: none;
+    margin-inline: -1rem;
+    padding: 0;
+
+    figure {
+      border-inline: 0 !important;
+      box-shadow: none !important;
+    }
   }
 }
 

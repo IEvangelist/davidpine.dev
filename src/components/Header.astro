@@ -30,7 +30,7 @@ const mobileLinks = siteConfig.navLinks.filter((link) => link.name !== 'Home')
   <header class="site-header">
     <a class="brand" href="/" aria-label="David Pine, home">
       <Image class="brand-avatar" src={avatarImage} alt="" width={42} height={42} />
-      <span class="brand-name">David Pine<span aria-hidden="true">.</span></span>
+      <span class="brand-name">David Pine<span class="cursor" aria-hidden="true"></span></span>
     </a>
 
     <nav class="desktop-nav" aria-label="Primary navigation">
@@ -208,6 +208,12 @@ const mobileLinks = siteConfig.navLinks.filter((link) => link.name !== 'Home')
     box-shadow: 3px 3px 0 var(--accent-2);
   }
 
+  .brand-name .cursor {
+    width: 0.5em;
+    height: 0.85em;
+    margin-left: 0.12em;
+  }
+
   .brand-name {
     font-family: var(--font-display);
     font-size: 1.2rem;
@@ -216,9 +222,6 @@ const mobileLinks = siteConfig.navLinks.filter((link) => link.name !== 'Home')
     word-spacing: 0.14em;
   }
 
-  .brand-name span {
-    color: var(--accent-1);
-  }
 
   .desktop-nav > ul {
     display: flex;
@@ -245,11 +248,15 @@ const mobileLinks = siteConfig.navLinks.filter((link) => link.name !== 'Home')
     border-color: transparent;
     color: var(--ink);
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 0.86rem;
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: 0;
     line-height: 1;
-    text-transform: uppercase;
+    text-transform: lowercase;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.4em;
     transition:
       background-color var(--duration-fast) var(--ease-out-expo),
       border-color var(--duration-fast) var(--ease-out-expo),
@@ -259,16 +266,20 @@ const mobileLinks = siteConfig.navLinks.filter((link) => link.name !== 'Home')
   .desktop-nav :global(.nav-link:hover),
   .explore-menu summary:hover,
   .explore-menu[open] summary {
-    border-color: var(--ink);
-    color: var(--on-accent-3);
-    background: var(--accent-3);
+    text-decoration-color: var(--accent-2);
   }
 
   .desktop-nav :global(.nav-link[aria-current='page']) {
     border-color: var(--ink);
-    color: var(--on-accent-1);
-    background: var(--accent-1);
-    box-shadow: 3px 3px 0 var(--shadow-color);
+    color: var(--paper);
+    background: var(--ink);
+    box-shadow: 3px 3px 0 var(--accent-1);
+    text-decoration: none;
+  }
+
+  .desktop-nav :global(.nav-link[aria-current='page'])::before {
+    color: var(--accent-1);
+    content: '\276F';
   }
 
   .explore-menu {
@@ -371,9 +382,7 @@ const mobileLinks = siteConfig.navLinks.filter((link) => link.name !== 'Home')
     padding: 0;
     border: 0;
     color: var(--ink);
-    background-color: var(--paper);
-    background-image: radial-gradient(var(--dot-color) 1px, transparent 1.6px);
-    background-size: 22px 22px;
+    background: var(--graph-paper), var(--paper);
   }
 
   .mobile-menu::backdrop {
@@ -431,8 +440,9 @@ const mobileLinks = siteConfig.navLinks.filter((link) => link.name !== 'Home')
   }
 
   .mobile-menu :global(.nav-link[aria-current='page']) {
-    color: var(--on-accent-1);
-    background: var(--accent-1);
+    color: var(--paper);
+    background: var(--ink);
+    box-shadow: var(--shadow-sm);
   }
 
   .mobile-menu :global(.nav-link:active) {
