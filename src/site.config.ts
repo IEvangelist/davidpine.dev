@@ -1,4 +1,5 @@
 import type { SiteConfig } from '~/types'
+import { signatureSiteColors } from './themes/signature'
 
 const config: SiteConfig = {
   // Absolute URL to the root of your published site, used for generating links and sitemaps.
@@ -71,7 +72,14 @@ const config: SiteConfig = {
     mode: 'select',
     // The default theme identifier, used when themeMode is "select" or "light-dark-auto".
     // Make sure this is one of the themes listed in `themes` or "auto" for "light-dark-auto" mode.
-    default: 'houston',
+    default: 'pine-paper',
+    // In "select" mode, visitors who haven't picked a theme follow their OS light/dark setting.
+    system: {
+      light: 'pine-paper',
+      dark: 'pine-ink',
+    },
+    // Theme used to color the generated social and Open Graph cards.
+    socialCard: 'houston',
     // Shiki themes to bundle with the site.
     // https://expressive-code.com/guides/themes/#using-bundled-themes
     // These will be used to theme the entire site along with syntax highlighting.
@@ -81,6 +89,8 @@ const config: SiteConfig = {
     //   'github-dark',
     // ]
     include: [
+      'pine-paper',
+      'pine-ink',
       'andromeeda',
       'aurora-x',
       'ayu-dark',
@@ -146,6 +156,7 @@ const config: SiteConfig = {
     // Their values can be either a literal color (hex, rgb, hsl) or another theme key.
     // See themeKeys list in src/types.ts for available keys to override and reference.
     overrides: {
+      ...signatureSiteColors,
       houston: {
         background: '#1a1a1a',
         foreground: '#f9f4da',

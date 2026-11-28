@@ -6,12 +6,10 @@ import {
   type ThemeOverrides,
   type Collation,
   type CollationGroup,
+  type SiteTheme,
 } from '~/types'
-import {
-  loadShikiTheme,
-  type BundledShikiTheme,
-  type ExpressiveCodeTheme,
-} from 'astro-expressive-code'
+import { ExpressiveCodeTheme, loadShikiTheme } from 'astro-expressive-code'
+import { isSignatureTheme, signatureCodeThemes } from '~/themes/signature'
 import { getCollection, type CollectionEntry } from 'astro:content'
 import Color from 'color'
 import { slug } from 'github-slugger'
@@ -159,8 +157,14 @@ const unresolvedStyles: TextmateStyles = {
   cyan: ['terminal.ansiCyan', 'terminal.ansiBrightCyan'],
 }
 
+export async function loadSiteTheme(theme: SiteTheme): Promise<ExpressiveCodeTheme> {
+  return isSignatureTheme(theme)
+    ? new ExpressiveCodeTheme(signatureCodeThemes[theme])
+    : loadShikiTheme(theme)
+}
+
 export async function resolveThemeColorStyles(
-  themes: BundledShikiTheme[],
+  themes: SiteTheme[],
   overrides?: ThemeOverrides,
 ): Promise<ThemesWithColorStyles> {
   const validateColor = (color: string) => {
@@ -174,7 +178,7 @@ export async function resolveThemeColorStyles(
     }
   }
   const resolvedThemes = themes.map(async (theme) => {
-    const loadedTheme = await loadShikiTheme(theme)
+    const loadedTheme = await loadSiteTheme(theme)
     const flattenedTheme = flattenThemeColors(loadedTheme)
     const result = {} as { [key in ThemeKey]: string }
     for (const themeKey of Object.keys(unresolvedStyles) as ThemeKey[]) {

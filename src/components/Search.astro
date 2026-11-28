@@ -35,24 +35,8 @@ const { trailingSlashes = false } = Astro.props
         </button>
       </div>
 
-      {
-        import.meta.env.DEV ? (
-          <div class="search-message">
-            <Icon name="ph:info" aria-hidden="true" />
-            <p>
-              Search is indexed during the production build. Use the local preview to test
-              results.
-            </p>
-          </div>
-        ) : (
-          <>
-            <p class="search-status" data-search-status>
-              Loading the search index...
-            </p>
-            <div id="pagefind-search" class="search-container" />
-          </>
-        )
-      }
+      <p class="search-status" data-search-status>Loading the search index...</p>
+      <div id="pagefind-search" class="search-container"></div>
     </div>
   </dialog>
 </site-search>
@@ -85,15 +69,28 @@ const { trailingSlashes = false } = Astro.props
       this.#trailingSlashes ? path : path.replace(/(.)\/(#.*)?$/, '$1$2')
 
     #initializePagefind = () => {
-      if (import.meta.env.DEV) return
-
       const onIdle =
         window.requestIdleCallback || ((callback) => window.setTimeout(callback, 1))
       onIdle(async () => {
+        const bundlePath = import.meta.env.BASE_URL.replace(/\/$/, '') + '/pagefind/'
+        if (import.meta.env.DEV) {
+          // Dev has no index unless `npm run build && npm run dev:index` generated one.
+          const probe = await fetch(`${bundlePath}pagefind.js`, { method: 'HEAD' }).catch(
+            () => undefined,
+          )
+          if (!probe?.ok) {
+            const status = this.querySelector('[data-search-status]')
+            if (status) {
+              status.textContent =
+                'No local search index. Run `npm run build` then `npm run dev:index`.'
+            }
+            return
+          }
+        }
         const { PagefindUI } = await import('@pagefind/default-ui')
         new PagefindUI({
           baseUrl: import.meta.env.BASE_URL,
-          bundlePath: import.meta.env.BASE_URL.replace(/\/$/, '') + '/pagefind/',
+          bundlePath,
           element: '#pagefind-search',
           showImages: false,
           showSubResults: true,
@@ -198,30 +195,8 @@ const { trailingSlashes = false } = Astro.props
     letter-spacing: -0.045em;
   }
 
-  .search-message {
-    display: flex;
-    gap: 0.8rem;
-    margin-top: 1.5rem;
-    padding: 1rem;
-    border-radius: 0.8rem;
-    color: var(--theme-text-muted);
-    background: var(--theme-surface);
-  }
-
-  .search-message svg {
-    width: 1.25rem;
-    height: 1.25rem;
-    flex: none;
-    margin-top: 0.15rem;
-    color: var(--theme-accent);
-  }
-
-  .search-message p,
   .search-status {
     margin: 0;
-  }
-
-  .search-status {
     padding-block: 1.5rem;
     color: var(--theme-text-muted);
   }

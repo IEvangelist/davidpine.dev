@@ -6,8 +6,9 @@ import mdx from '@astrojs/mdx'
 import react from '@astrojs/react'
 import { rehypeHeadingIds } from '@astrojs/markdown-remark'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
-import expressiveCode from 'astro-expressive-code'
+import expressiveCode, { ExpressiveCodeTheme } from 'astro-expressive-code'
 import siteConfig from './src/site.config'
+import { isSignatureTheme, signatureCodeThemes } from './src/themes/signature'
 import { pluginLineNumbers } from '@expressive-code/plugin-line-numbers'
 import remarkDescription from './src/plugins/remark-description' /* Add description to frontmatter */
 import remarkReadingTime from './src/plugins/remark-reading-time' /* Add reading time to frontmatter */
@@ -74,7 +75,9 @@ export default defineConfig({
       filter: (page) => !new URL(page).pathname.startsWith('/speaking-share/'),
     }), // Must come after expressive-code integration
     expressiveCode({
-      themes: siteConfig.themes.include,
+      themes: siteConfig.themes.include.map((theme) =>
+        isSignatureTheme(theme) ? new ExpressiveCodeTheme(signatureCodeThemes[theme]) : theme,
+      ),
       useDarkModeMediaQuery: false,
       defaultProps: {
         showLineNumbers: false,

@@ -24,6 +24,9 @@ const themeOptions = siteConfig.themes.include.map((theme) => {
     accent: styles?.accent ?? '#888888',
   }
 })
+const systemThemes = siteConfig.themes.system
+const systemLight = themeOptions.find((theme) => theme.id === systemThemes?.light)
+const systemDark = themeOptions.find((theme) => theme.id === systemThemes?.dark)
 ---
 
 <select-theme>
@@ -67,6 +70,41 @@ const themeOptions = siteConfig.themes.include.map((theme) => {
       </label>
 
       <ul class="theme-grid" data-theme-list>
+        {
+          systemLight && systemDark && (
+            <li
+              class="theme-system"
+              data-theme-item
+              data-theme-name={`match system auto light dark ${systemLight.name} ${systemDark.name}`.toLowerCase()}
+            >
+              <button
+                type="button"
+                data-theme="system"
+                aria-pressed="false"
+                style={{
+                  '--preview-background': systemLight.background,
+                  '--preview-foreground': systemLight.foreground,
+                  '--preview-accent': systemLight.accent,
+                  '--preview-dark-background': systemDark.background,
+                  '--preview-dark-accent': systemDark.accent,
+                }}
+              >
+                <span class="theme-preview theme-preview--split" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </span>
+                <span class="theme-name">
+                  Match system
+                  <small>
+                    {systemLight.name} / {systemDark.name}
+                  </small>
+                </span>
+                <Icon class="theme-check" name="ph:check" aria-hidden="true" />
+              </button>
+            </li>
+          )
+        }
         {
           themeOptions.map((theme) => (
             <li data-theme-item data-theme-name={theme.name.toLowerCase()}>
@@ -127,11 +165,19 @@ const themeOptions = siteConfig.themes.include.map((theme) => {
     }
 
     #highlightCurrentTheme = () => {
-      const currentTheme = document.documentElement.dataset.theme
+      const currentChoice =
+        localStorage.getItem('data-theme') ?? document.documentElement.dataset.theme
       this.querySelectorAll<HTMLButtonElement>('button[data-theme]').forEach((button) => {
-        const isCurrent = button.dataset.theme === currentTheme
+        const isCurrent = button.dataset.theme === currentChoice
         button.setAttribute('aria-pressed', String(isCurrent))
       })
+    }
+
+    #resolveTheme = (choice: string) => {
+      if (choice !== 'system') return choice
+      const { systemLight, systemDark } = document.documentElement.dataset
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+      return (prefersDark ? systemDark : systemLight) ?? choice
     }
 
     #open = () => {
@@ -176,7 +222,7 @@ const themeOptions = siteConfig.themes.include.map((theme) => {
       const button = event.currentTarget as HTMLButtonElement
       const theme = button.dataset.theme
       if (!theme) return
-      document.documentElement.dataset.theme = theme
+      document.documentElement.dataset.theme = this.#resolveTheme(theme)
       localStorage.setItem('data-theme', theme)
       this.#highlightCurrentTheme()
       this.#close()
