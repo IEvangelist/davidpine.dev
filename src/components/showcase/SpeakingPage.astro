@@ -121,14 +121,14 @@ const galleryItems: SpatialGalleryItem[] = speakingJourney.map((stop) => ({
       <Icon name="ph:microphone-stage" />
     </div>
     <div>
-      <p class="speaking-invite__eyebrow">Bring the conversation to your audience</p>
+      <p class="kicker kicker--accent">~/invite</p>
       <h2 id="speaking-invite-title">Let&apos;s make the next stop yours.</h2>
       <p>
         Planning a conference, user group, podcast, or internal event? Tell me about the
         audience and the idea you want them to carry home.
       </p>
     </div>
-    <a class="speaking-invite__action" href="mailto:david.pine@microsoft.com">
+    <a class="btn btn--primary speaking-invite__action" href="mailto:david.pine@microsoft.com">
       Start a conversation
       <Icon name="ph:arrow-up-right" aria-hidden="true" />
     </a>
@@ -142,21 +142,13 @@ const galleryItems: SpatialGalleryItem[] = speakingJourney.map((stop) => ({
     gap: clamp(1.5rem, 4vw, 3rem);
   }
 
-  .speaking-invite__eyebrow {
-    margin: 0;
-    color: var(--theme-accent);
-    font-size: var(--text-xs-fluid);
-    font-weight: 720;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
   .speaking-invite h2 {
     margin: 0;
-    color: var(--theme-heading2);
+    color: var(--ink);
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.02em;word-spacing: 0.08em;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
     line-height: 1.04;
     text-wrap: balance;
   }
@@ -174,14 +166,8 @@ const galleryItems: SpatialGalleryItem[] = speakingJourney.map((stop) => ({
     min-height: clamp(46rem, 80vw, 58rem);
     margin-inline: calc(50% - 50vw);
     overflow: hidden;
-    border-bottom: 1px solid var(--theme-border);
-    background:
-      radial-gradient(
-        circle at 50% 36%,
-        color-mix(in oklab, var(--theme-accent) 16%, transparent),
-        transparent 42%
-      ),
-      var(--theme-surface-raised);
+    border-block: var(--border);
+    background: var(--graph-paper), color-mix(in oklab, var(--paper) 94%, var(--ink));
     isolation: isolate;
   }
 
@@ -211,71 +197,38 @@ const galleryItems: SpatialGalleryItem[] = speakingJourney.map((stop) => ({
     margin-inline: auto;
     align-items: center;
     gap: 1.25rem;
-    border: 1px solid var(--theme-border);
-    border-radius: var(--radius-panel);
-    background: var(--theme-surface);
-    box-shadow: 0 12px 36px var(--theme-shadow);
-    padding: clamp(1.4rem, 4vw, 2.75rem);
+    border: var(--border);
+    background: var(--paper);
+    box-shadow: var(--shadow-lg);
+    padding: clamp(1.4rem, 4vw, 2.5rem);
   }
 
   .speaking-invite__icon {
     display: grid;
-    width: 3.25rem;
-    height: 3.25rem;
+    width: 3.5rem;
+    height: 3.5rem;
     place-items: center;
-    border-radius: 50%;
-    background: var(--theme-accent);
-    color: var(--theme-on-accent);
+    border: var(--border);
+    color: var(--paper);
+    background: var(--ink);
+    box-shadow: 4px 4px 0 var(--accent-1);
   }
 
   .speaking-invite__icon :global(svg) {
-    width: 1.6rem;
-    height: 1.6rem;
+    width: 1.7rem;
+    height: 1.7rem;
   }
 
   .speaking-invite > div:not(.speaking-invite__icon) {
     display: grid;
-    gap: 0.55rem;
+    gap: 0.75rem;
   }
 
-  .speaking-invite h2 {
-    font-size: clamp(1.8rem, 4vw, 3rem);
-  }
-
-  .speaking-invite p:not(.speaking-invite__eyebrow) {
+  .speaking-invite p:not(.kicker) {
     max-width: 58ch;
     margin: 0;
-    color: var(--theme-text-light);
+    color: var(--theme-text-muted);
     line-height: 1.65;
-  }
-
-  .speaking-invite__action {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.55rem;
-    min-height: 2.8rem;
-    border-radius: var(--radius-control);
-    background: var(--theme-accent);
-    color: var(--theme-on-accent);
-    font-size: 0.86rem;
-    font-weight: 720;
-    padding: 0.78rem 1.05rem;
-    text-decoration: none;
-    white-space: nowrap;
-    transition:
-      transform 180ms var(--ease-out-expo),
-      box-shadow 180ms ease;
-  }
-
-  .speaking-invite__action:hover {
-    box-shadow: 0 10px 30px color-mix(in oklab, var(--theme-accent) 24%, transparent);
-    transform: translateY(-2px);
-  }
-
-  .speaking-invite__action :global(svg) {
-    width: 1rem;
-    height: 1rem;
   }
 
   @media (min-width: 800px) {
@@ -295,16 +248,6 @@ const galleryItems: SpatialGalleryItem[] = speakingJourney.map((stop) => ({
 
     .speaking-invite__action {
       justify-self: start;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .speaking-invite__action {
-      transition: none;
-    }
-
-    .speaking-invite__action:hover {
-      transform: none;
     }
   }
 </style>

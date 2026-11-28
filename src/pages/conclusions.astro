@@ -69,8 +69,10 @@ const conclusions = [
   .duck-column img {
     width: min(100%, 22rem);
     height: auto;
+    border: var(--border);
+    background: var(--accent-3);
+    box-shadow: var(--shadow-lg);
     image-rendering: pixelated;
-    filter: drop-shadow(0 1.5rem 2.5rem var(--theme-shadow));
   }
 
   .conclusions-list {
@@ -81,19 +83,27 @@ const conclusions = [
 
   .conclusions-list li {
     margin: 0;
-    padding-block: clamp(2.5rem, 6vw, 5rem);
-    border-top: 1px solid var(--theme-border);
+    padding-block: clamp(2.25rem, 5vw, 4rem);
+    border-top: var(--rule-dashed);
     list-style: none;
   }
 
   .conclusion-title {
     margin: 0 0 1.5rem;
-    color: var(--theme-accent);
+    display: inline-flex;
+    gap: 0.5rem;
+    padding: 0.25rem 0.6rem;
+    border: var(--border-thin);
+    color: var(--ink);
+    background: var(--paper);
     font-family: var(--font-mono);
     font-size: var(--text-xs-fluid);
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  }
+
+  .conclusion-title::before {
+    color: var(--accent-1);
+    content: '#';
   }
 
   blockquote {
@@ -104,10 +114,11 @@ const conclusions = [
     color: var(--theme-foreground);
     background: none;
     font-family: var(--font-display);
-    font-size: clamp(2rem, 5vw, 4.6rem);
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: -0.045em;
+    font-size: clamp(1.9rem, 4.4vw, 4rem);
+    font-weight: 600;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    word-spacing: 0.14em;
     text-wrap: balance;
   }
 

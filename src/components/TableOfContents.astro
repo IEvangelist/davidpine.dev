@@ -11,7 +11,7 @@ const filteredHeadings = headings.filter(({ depth }) => depth >= 2 && depth <= 3
 ---
 
 <details class="toc" open>
-  <summary>On this page</summary>
+  <summary>cat toc.md</summary>
   <nav aria-label="Table of contents">
     <ol>
       {filteredHeadings.map((heading) => <TOCHeading heading={heading} />)}
@@ -58,17 +58,19 @@ const filteredHeadings = headings.filter(({ depth }) => depth >= 2 && depth <= 3
     position: sticky;
     top: 6.25rem;
     align-self: start;
+    padding: 1rem 1rem 1.1rem;
+    border: var(--border-thin);
+    background: var(--paper);
+    box-shadow: 4px 4px 0 var(--shadow-color);
     color: var(--theme-text-muted);
     font-size: var(--text-sm-fluid);
   }
 
   summary {
-    color: var(--theme-foreground);
+    color: var(--ink);
     font-family: var(--font-mono);
     font-size: var(--text-xs-fluid);
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     cursor: pointer;
     list-style: none;
   }
@@ -79,20 +81,22 @@ const filteredHeadings = headings.filter(({ depth }) => depth >= 2 && depth <= 3
 
   summary::before {
     display: inline-block;
-    width: 1rem;
-    color: var(--theme-accent);
-    content: '+';
+    margin-right: 0.45rem;
+    color: var(--accent-1);
+    content: '\276F';
+    transition: rotate var(--duration-fast) var(--ease-out-expo);
   }
 
   details[open] summary::before {
-    content: '-';
+    rotate: 90deg;
   }
 
   ol {
     display: grid;
-    gap: 0.65rem;
-    margin: 1.25rem 0 0;
-    padding: 0;
+    gap: 0.55rem;
+    margin: 1rem 0 0;
+    padding: 0.85rem 0 0;
+    border-top: var(--rule-dashed);
     list-style: none;
   }
 
@@ -100,10 +104,6 @@ const filteredHeadings = headings.filter(({ depth }) => depth >= 2 && depth <= 3
     .toc {
       position: static;
       width: 100%;
-      padding: 1rem;
-      border: 1px solid var(--theme-border);
-      border-radius: var(--radius-panel);
-      background: var(--theme-surface);
     }
   }
 </style>

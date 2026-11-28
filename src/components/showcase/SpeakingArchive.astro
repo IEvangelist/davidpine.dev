@@ -28,6 +28,7 @@ const years = Object.entries(
 
 <speaking-archive class="speaking-archive" id="speaking-archive">
   <header>
+    <p class="kicker kicker--alt">~/archive</p>
     <h2>Every recorded engagement</h2>
     <p>
       {events.length} talks and appearances, preserved locally and organized for quick scanning.
@@ -149,15 +150,15 @@ const years = Object.entries(
   .speaking-archive {
     display: grid;
     width: min(100%, 72rem);
-    gap: clamp(1.5rem, 4vw, 3rem);
+    gap: clamp(1.5rem, 4vw, 2.5rem);
     margin-inline: auto;
-    padding-block: clamp(3.5rem, 9vw, 8rem);
+    padding-block: clamp(3rem, 7vw, 6rem);
   }
 
   .speaking-archive > header {
     display: grid;
     max-width: 62rem;
-    gap: 0.8rem;
+    gap: 1rem;
   }
 
   .speaking-archive h2,
@@ -167,18 +168,18 @@ const years = Object.entries(
   }
 
   .speaking-archive h2 {
-    max-width: 13ch;
-    color: var(--theme-heading1);
+    max-width: 16ch;
+    color: var(--ink);
     font-family: var(--font-display);
-    font-size: clamp(2.35rem, 6vw, 5rem);
-    font-weight: 600;
-    letter-spacing: -0.02em;word-spacing: 0.08em;
+    font-size: clamp(2.35rem, 5.5vw, 4.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
     line-height: 1;
   }
 
-  .speaking-archive > header p {
+  .speaking-archive > header p:not(.kicker) {
     max-width: 62ch;
-    color: var(--theme-text-light);
+    color: var(--theme-text-muted);
     font-size: 1.05rem;
     line-height: 1.6;
   }
@@ -187,59 +188,64 @@ const years = Object.entries(
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.6rem;
   }
 
   .speaking-archive__filters button {
-    border: 1px solid var(--theme-border);
-    border-radius: var(--radius-control);
-    background: var(--theme-surface);
-    box-shadow: 0 12px 36px var(--theme-shadow);
-    color: var(--theme-foreground);
-    font-size: 0.78rem;
+    min-height: 2.6rem;
+    padding: 0.55rem 1rem;
+    border: var(--border-thin);
+    border-radius: 0;
+    color: var(--ink);
+    background: var(--paper);
+    box-shadow: 3px 3px 0 var(--shadow-color);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
     font-weight: 700;
-    padding: 0.65rem 0.85rem;
     transition:
-      transform 180ms var(--ease-out-expo),
-      box-shadow 120ms ease;
+      translate 90ms var(--ease-snap),
+      box-shadow 90ms var(--ease-snap),
+      background-color 180ms ease;
   }
 
   .speaking-archive__filters button[aria-pressed='true'] {
-    background: var(--theme-accent);
-    color: var(--theme-on-accent);
+    color: var(--paper);
+    background: var(--ink);
+    box-shadow: 3px 3px 0 var(--accent-1);
   }
 
-  .speaking-archive__filters button:hover:not(:disabled) {
-    box-shadow: 0 8px 24px color-mix(in oklab, var(--theme-accent) 18%, transparent);
-    transform: translateY(-2px);
+  .speaking-archive__filters button:hover:not(:disabled):not([aria-pressed='true']) {
+    background: color-mix(in oklab, var(--accent-3) 40%, var(--paper));
+    translate: -1px -1px;
+    box-shadow: 4px 4px 0 var(--shadow-color);
   }
 
   .speaking-archive__filters button:active:not(:disabled) {
-    transform: translateY(0);
-    box-shadow: none;
+    translate: 2px 2px;
+    box-shadow: 1px 1px 0 var(--shadow-color);
   }
 
   .speaking-archive__filters button:disabled {
     cursor: not-allowed;
-    opacity: 0.42;
+    opacity: 0.45;
   }
 
   .speaking-archive__filters span {
     margin-left: auto;
-    color: var(--theme-text-light);
-    font-size: 0.78rem;
-    font-weight: 650;
+    color: var(--theme-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
   }
 
   .speaking-archive__upcoming {
     display: grid;
-    grid-template-columns: minmax(10rem, 0.4fr) minmax(0, 1.6fr);
+    grid-template-columns: minmax(10rem, 0.35fr) minmax(0, 1.65fr);
     gap: clamp(1.25rem, 4vw, 3rem);
-    border: 1px solid var(--theme-border);
-    border-radius: var(--radius-panel);
-    background: var(--theme-surface);
-    box-shadow: 0 24px 70px var(--theme-shadow);
-    padding: clamp(1.25rem, 3vw, 2rem);
+    border: var(--border);
+    background: var(--paper);
+    box-shadow: var(--shadow);
+    padding: clamp(1.25rem, 3vw, 1.75rem);
   }
 
   .speaking-archive__upcoming > div:first-child {
@@ -249,56 +255,82 @@ const years = Object.entries(
   }
 
   .speaking-archive__upcoming h3 {
-    color: var(--theme-heading2);
+    color: var(--ink);
     font-family: var(--font-display);
-    font-size: clamp(1.4rem, 3vw, 2.2rem);
-    font-weight: 600;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 700;
   }
 
   .speaking-archive__upcoming > div:first-child p {
-    color: var(--theme-text-light);
+    color: var(--theme-text-muted);
+  }
+
+  /* With nothing scheduled, collapse the panel to a single status line. */
+  .speaking-archive__upcoming:has(.speaking-archive__empty) {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    padding-block: 0.85rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .speaking-archive__upcoming:has(.speaking-archive__empty) h3 {
+    font-size: 1.25rem;
+  }
+
+  .speaking-archive__upcoming:has(.speaking-archive__empty) > div:first-child p {
+    display: none;
   }
 
   .speaking-archive__upcoming ol,
   .speaking-archive__years ol {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(1rem, 2.5vw, 1.6rem);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
+  /* Each engagement is a log row: date, what, links. */
   .speaking-archive__upcoming li,
   .speaking-archive__years li {
     display: grid;
-    align-content: start;
-    gap: 0.8rem;
-    background: color-mix(in oklab, var(--theme-accent) 6%, transparent);
-    border-radius: var(--radius-media);
-    padding: 0.9rem;
+    grid-template-columns: 8.5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.4rem 1.25rem;
+    padding: 0.85rem 0.25rem;
+    border-top: var(--rule-dashed);
+  }
+
+  .speaking-archive__upcoming li:first-child,
+  .speaking-archive__years li:first-child {
+    border-top: 0;
   }
 
   .speaking-archive li time {
-    color: var(--theme-accent);
-    font-size: 0.78rem;
-    font-weight: 680;
-    text-transform: uppercase;
+    color: var(--theme-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
   }
 
   .speaking-archive li > div:not(.speaking-archive__links) {
     display: grid;
-    gap: 0.3rem;
+    gap: 0.2rem;
+    min-width: 0;
   }
 
   .speaking-archive li strong {
-    color: var(--theme-heading2);
-    line-height: 1.25;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.2;
+    word-spacing: 0.1em;
   }
 
   .speaking-archive li span {
-    color: var(--theme-text-light);
-    font-size: 0.9rem;
+    color: var(--theme-text-muted);
+    font-size: 0.92rem;
     line-height: 1.45;
   }
 
@@ -306,65 +338,118 @@ const years = Object.entries(
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem;
+    justify-content: flex-end;
+    gap: 0.5rem;
   }
 
   .speaking-archive__links a {
-    color: var(--theme-link);
-    font-size: 0.78rem;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.55rem;
+    border: var(--border-thin);
+    color: var(--ink);
+    background: var(--paper);
+    box-shadow: 2px 2px 0 var(--shadow-color);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
     font-weight: 700;
-    text-underline-offset: 0.2em;
-    text-transform: uppercase;
+    text-decoration: none;
+    transition:
+      translate 90ms var(--ease-snap),
+      box-shadow 90ms var(--ease-snap),
+      background-color 180ms ease;
+  }
+
+  .speaking-archive__links a::after {
+    margin-left: 0.3rem;
+    content: '\2197';
+  }
+
+  .speaking-archive__links a:hover {
+    color: var(--on-accent-3);
+    background: var(--accent-3);
+    translate: -1px -1px;
+    box-shadow: 3px 3px 0 var(--shadow-color);
   }
 
   .speaking-archive__empty {
-    color: var(--theme-text-light);
+    color: var(--theme-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
   }
 
   .speaking-archive__years {
     display: grid;
-    gap: 1rem;
+    gap: 0.9rem;
   }
 
   .speaking-archive__years details {
-    overflow: hidden;
-    border: 1px solid var(--theme-border);
-    border-radius: var(--radius-panel);
-    background: var(--theme-surface);
-    box-shadow: 0 12px 36px var(--theme-shadow);
+    border: var(--border);
+    background: var(--paper);
+    box-shadow: var(--shadow-sm);
   }
 
   .speaking-archive__years summary {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
+    align-items: center;
     gap: 1rem;
+    padding: 0.8rem 1rem;
+    color: var(--ink);
     cursor: pointer;
-    padding: 1rem 1.1rem;
-    color: var(--theme-foreground);
     list-style: none;
+    transition: background-color 180ms ease;
   }
 
   .speaking-archive__years summary::-webkit-details-marker {
     display: none;
   }
 
+  .speaking-archive__years summary::before {
+    color: var(--accent-1);
+    content: '\276F';
+    font-family: var(--font-mono);
+    font-weight: 700;
+    transition: rotate 180ms var(--ease-out-expo);
+  }
+
+  .speaking-archive__years details[open] summary {
+    color: var(--paper);
+    background: var(--ink);
+  }
+
+  .speaking-archive__years details[open] summary::before {
+    rotate: 90deg;
+  }
+
+  .speaking-archive__years summary:hover {
+    background: color-mix(in oklab, var(--accent-3) 30%, var(--paper));
+  }
+
+  .speaking-archive__years details[open] summary:hover {
+    background: var(--ink);
+  }
+
   .speaking-archive__years summary span:first-child {
-    color: var(--theme-heading1);
     font-family: var(--font-display);
-    font-size: clamp(1.5rem, 3vw, 2.2rem);
-    font-weight: 600;
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+    font-weight: 700;
+    line-height: 1;
   }
 
   .speaking-archive__years summary span:last-child {
-    color: var(--theme-text-light);
-    font-size: 0.75rem;
-    font-weight: 650;
+    margin-left: auto;
+    padding: 0.15rem 0.45rem;
+    border: var(--border-thin);
+    color: var(--ink);
+    background: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
   }
 
   .speaking-archive__years details > ol {
-    border-top: 1px solid var(--theme-border);
-    padding: clamp(1.25rem, 3vw, 2rem);
+    border-top: var(--border);
+    padding: 0.4rem clamp(0.85rem, 2.5vw, 1.5rem) 0.6rem;
   }
 
   [data-archive-group][hidden] {
@@ -381,9 +466,14 @@ const years = Object.entries(
       grid-template-columns: 1fr;
     }
 
-    .speaking-archive__upcoming ol,
-    .speaking-archive__years ol {
+    .speaking-archive__upcoming li,
+    .speaking-archive__years li {
       grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
+
+    .speaking-archive__links {
+      justify-content: flex-start;
     }
   }
 

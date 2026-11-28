@@ -496,7 +496,7 @@ class SpatialGalleryElement extends HTMLElement {
 
       if (flat) {
         cover.style.transform = 'translate3d(-50%, 0, 0)'
-        cover.style.opacity = distance > 1.2 ? '0.65' : '1'
+        cover.style.opacity = mediaVariant && distance > 1.2 ? '0.65' : '1'
         item.style.setProperty('--gallery-parallax', '0%')
       } else {
         const clamped = Math.min(Math.max(position, -4.5), 4.5)
@@ -508,8 +508,11 @@ class SpatialGalleryElement extends HTMLElement {
           ? Math.max(0.74, 1 - depth * 0.13)
           : Math.max(0.64, 1.02 - depth * 0.18)
         cover.style.transform = `translate3d(calc(-50% + ${translate}%), 0, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`
+        // Speaking cards stay opaque while stacked; translucent overlaps read as muddy.
         cover.style.opacity =
-          depth > 4.1 ? '0' : String(mediaVariant ? 1 : Math.max(0.28, 1 - depth * 0.28))
+          depth > 4.1
+            ? '0'
+            : String(mediaVariant ? 1 : Math.min(1, Math.max(0, 4.1 - depth)))
         item.style.setProperty(
           '--gallery-parallax',
           `${clamped * (mediaVariant ? -1.5 : -2.4)}%`,

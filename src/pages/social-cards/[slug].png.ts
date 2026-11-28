@@ -34,9 +34,10 @@ if (fs.existsSync(avatarPath)) {
 }
 
 const defaultTheme =
-  siteConfig.themes.default === 'auto'
+  siteConfig.themes.socialCard ??
+  (siteConfig.themes.default === 'auto'
     ? siteConfig.themes.include[0]
-    : siteConfig.themes.default
+    : siteConfig.themes.default)
 
 const themeStyles = await resolveThemeColorStyles(
   [defaultTheme],

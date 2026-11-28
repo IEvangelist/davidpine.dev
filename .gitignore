@@ -1,5 +1,7 @@
 # build output
 dist/
+# local dev search index (npm run dev:index)
+public/pagefind/
 
 # generated types
 .astro/

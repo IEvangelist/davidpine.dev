@@ -60,6 +60,7 @@ const articleLink = samePage ? `#${post.id}` : `/posts/${post.id}`
 
 <style>
   .post-preview {
+    position: relative;
     width: 100%;
   }
 
@@ -67,43 +68,56 @@ const articleLink = samePage ? `#${post.id}` : `/posts/${post.id}`
     max-width: 24ch;
     margin: 0.75rem 0 0;
     font-family: var(--font-display);
-    font-size: clamp(1.65rem, 3vw, 2.6rem);
-    font-weight: 600;
-    line-height: 1.02;
-    letter-spacing: -0.025em;word-spacing: 0.08em;
+    font-size: clamp(1.55rem, 2.8vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    word-spacing: 0.12em;
     text-wrap: balance;
   }
 
   .post-preview h2 a {
-    color: var(--theme-heading1);
-    text-decoration-color: transparent;
-    text-decoration-thickness: 0.08em;
-    text-underline-offset: 0.16em;
-    transition:
-      color var(--duration-fast) var(--ease-out-expo),
-      text-decoration-color var(--duration-fast) var(--ease-out-expo);
+    color: var(--ink);
+    text-decoration: none;
+    background-image: linear-gradient(var(--accent-3), var(--accent-3));
+    background-position: 0 88%;
+    background-repeat: no-repeat;
+    background-size: 0% 0.32em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    transition: background-size 260ms var(--ease-out-expo);
   }
 
-  .post-preview h2 a:hover {
-    color: var(--theme-accent);
-    text-decoration-color: currentColor;
+  .post-preview:hover h2 a,
+  .post-preview h2 a:focus-visible {
+    background-size: 100% 0.32em;
+  }
+
+  /* Featured and compact cards are fully clickable through the title link. */
+  .post-preview--featured h2 a::after,
+  .post-preview--compact h2 a::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    content: '';
   }
 
   .post-media {
     display: grid;
     place-items: center;
     overflow: hidden;
-    padding: clamp(0.4rem, 1vw, 0.8rem);
-    border-radius: var(--radius-media);
-    background: var(--theme-surface);
+    border: var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow);
   }
 
   .post-media :global(img) {
-    width: auto;
+    width: 100%;
     max-width: 100%;
-    height: auto;
+    height: 100%;
     max-height: 100%;
-    object-fit: contain;
+    object-fit: cover;
+    object-position: center top;
     transition: transform 700ms var(--ease-out-expo);
   }
 
@@ -114,8 +128,8 @@ const articleLink = samePage ? `#${post.id}` : `/posts/${post.id}`
     place-items: center;
   }
 
-  .post-media:hover :global(img) {
-    transform: scale(1.025);
+  .post-preview:hover .post-media :global(img) {
+    transform: scale(1.03);
   }
 
   .post-description {
@@ -128,31 +142,44 @@ const articleLink = samePage ? `#${post.id}` : `/posts/${post.id}`
 
   .post-meta {
     margin: 0;
-    color: var(--theme-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs-fluid);
   }
 
   .post-preview--featured {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(20rem, 0.85fr);
-    align-items: center;
-    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: stretch;
+    border: var(--border);
+    background: var(--paper);
+    box-shadow: var(--shadow-lg);
+    transition:
+      translate var(--duration-press) var(--ease-snap),
+      box-shadow var(--duration-press) var(--ease-snap);
+  }
+
+  .post-preview--featured:hover {
+    translate: -3px -3px;
+    box-shadow: 13px 13px 0 var(--shadow-color);
   }
 
   .post-preview--featured .post-media {
     min-height: 0;
     aspect-ratio: 16 / 9;
+    border: 0;
+    border-right: var(--border);
+    box-shadow: none;
   }
 
   .post-preview--featured h2 {
     max-width: 16ch;
-    font-size: clamp(2.35rem, 5vw, 4.6rem);
-    line-height: 0.94;
+    font-size: clamp(2.2rem, 4.4vw, 4rem);
+    line-height: 1;
   }
 
   .post-preview--featured .post-copy {
-    padding-block: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
   }
 
   .post-preview--default,
@@ -163,13 +190,22 @@ const articleLink = samePage ? `#${post.id}` : `/posts/${post.id}`
     gap: clamp(1.25rem, 4vw, 3rem);
     min-height: 17rem;
     padding-block: 2.25rem;
-    border-top: 1px solid var(--theme-border);
+    border-top: var(--rule-dashed);
   }
 
   .post-preview--default .post-media,
   .post-preview--reverse .post-media {
     width: 100%;
     aspect-ratio: 16 / 9;
+    transition:
+      translate var(--duration-press) var(--ease-snap),
+      box-shadow var(--duration-press) var(--ease-snap);
+  }
+
+  .post-preview--default:hover .post-media,
+  .post-preview--reverse:hover .post-media {
+    translate: -2px -2px;
+    box-shadow: var(--shadow-hover);
   }
 
   .post-preview--reverse {
@@ -197,14 +233,32 @@ const articleLink = samePage ? `#${post.id}` : `/posts/${post.id}`
   }
 
   .post-preview--compact {
-    padding-block: 1.5rem;
-    border-top: 1px solid var(--theme-border);
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem 1.25rem 1.4rem;
+    border: var(--border);
+    background: var(--paper);
+    box-shadow: var(--shadow);
+    transition:
+      translate var(--duration-press) var(--ease-snap),
+      box-shadow var(--duration-press) var(--ease-snap),
+      background-color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .post-preview--compact:hover {
+    translate: -2px -2px;
+    box-shadow: var(--shadow-hover);
+  }
+
+  .post-preview--compact:active {
+    translate: 3px 3px;
+    box-shadow: 2px 2px 0 var(--shadow-color);
   }
 
   .post-preview--compact h2 {
     max-width: 28ch;
-    margin-top: 0.55rem;
-    font-size: clamp(1.4rem, 2.3vw, 2rem);
+    margin-top: 0.75rem;
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
   }
 
   @media (max-width: 47.99rem) {
@@ -217,6 +271,11 @@ const articleLink = samePage ? `#${post.id}` : `/posts/${post.id}`
 
     .post-preview--featured {
       align-items: start;
+    }
+
+    .post-preview--featured .post-media {
+      border-right: 0;
+      border-bottom: var(--border);
     }
 
     .post-preview--featured .post-media,
@@ -233,7 +292,7 @@ const articleLink = samePage ? `#${post.id}` : `/posts/${post.id}`
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .post-media:hover :global(img) {
+    .post-preview:hover .post-media :global(img) {
       transform: none;
     }
   }

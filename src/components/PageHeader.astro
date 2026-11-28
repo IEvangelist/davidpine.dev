@@ -14,13 +14,14 @@ const pieces = titlePieces ?? splitPath
 const displayTitle =
   title ?? (pieces.at(-1) === 'posts' ? 'Blog' : (pieces.at(-1) ?? 'Home'))
 const breadcrumbs = pieces.slice(0, -1)
+const promptPath = `~/${pieces.join('/')}`
 ---
 
 <header class="page-header" data-reveal>
   {
-    breadcrumbs.length > 0 && (
+    breadcrumbs.length > 0 ? (
       <nav aria-label="Breadcrumb">
-        <a href="/">Home</a>
+        <a href="/">~</a>
         {breadcrumbs.map((piece) => (
           <>
             <span aria-hidden="true">/</span>
@@ -28,36 +29,42 @@ const breadcrumbs = pieces.slice(0, -1)
           </>
         ))}
       </nav>
+    ) : (
+      <p class="kicker" aria-hidden="true">
+        {promptPath}
+      </p>
     )
   }
   <h1>{displayTitle}</h1>
-  {description && <p>{description}</p>}
+  {description && <p class="page-header-lead">{description}</p>}
 </header>
 
 <style>
   .page-header {
     display: grid;
-    gap: 1.25rem;
-    padding-block: clamp(4.5rem, 11vw, 9rem);
-    border-bottom: 1px solid transparent;
-    border-image: linear-gradient(
-        90deg,
-        var(--theme-accent),
-        var(--theme-blue),
-        var(--theme-magenta),
-        var(--theme-border) 72%
-      )
-      1;
+    justify-items: start;
+    gap: 1.1rem;
+    padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.5rem, 5vw, 3.5rem);
+    border-bottom: var(--rule-dashed);
   }
 
   nav {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.55rem;
-    color: var(--theme-text-muted);
+    gap: 0.45rem;
+    padding: 0.3rem 0.65rem;
+    border: var(--border-thin);
+    color: var(--ink);
+    background: var(--paper);
     font-family: var(--font-mono);
     font-size: var(--text-xs-fluid);
+    font-weight: 700;
+  }
+
+  nav::before {
+    color: var(--accent-1);
+    content: '\276F';
   }
 
   nav a {
@@ -65,27 +72,23 @@ const breadcrumbs = pieces.slice(0, -1)
     text-underline-offset: 0.25rem;
   }
 
-  .breadcrumb-label {
-    text-transform: capitalize;
-  }
-
   nav a:hover {
-    color: var(--theme-accent);
+    color: var(--accent-1);
   }
 
   h1 {
-    max-width: 15ch;
+    max-width: 18ch;
     margin: 0;
+    color: var(--theme-heading1);
     font-family: var(--font-display);
     font-size: var(--text-h1-fluid);
-    font-weight: 600;
-    line-height: 0.9;
-    letter-spacing: -0.03em;word-spacing: 0.08em;
-    color: var(--theme-heading1);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
 
-  p {
+  .page-header-lead {
     max-width: 58ch;
     margin: 0;
     color: var(--theme-text-muted);

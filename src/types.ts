@@ -1,6 +1,7 @@
 import type { MarkdownHeading } from 'astro'
 import type { BundledShikiTheme } from 'astro-expressive-code'
 import type { CollectionEntry, DataEntryMap } from 'astro:content'
+import type { SignatureThemeName } from '~/themes/signature'
 
 export type WeekdayIndex = 0 | 1 | 2 | 3 | 4 | 5 | 6 // 0 = Sunday, 1 = Monday etc.
 
@@ -136,14 +137,23 @@ export type ColorStyles = {
 //     background: '#ffffff',
 //   },
 // }
-export type ThemesWithColorStyles = Partial<Record<BundledShikiTheme, ColorStyles>>
-export type ThemeOverrides = Partial<Record<BundledShikiTheme, Partial<ColorStyles>>>
+export type SiteTheme = BundledShikiTheme | SignatureThemeName
+
+export type ThemesWithColorStyles = Partial<Record<SiteTheme, ColorStyles>>
+export type ThemeOverrides = Partial<Record<SiteTheme, Partial<ColorStyles>>>
 
 export interface ThemesConfig {
-  default: BundledShikiTheme | 'auto'
+  default: SiteTheme | 'auto'
   mode: 'single' | 'light-dark-auto' | 'select'
-  include: BundledShikiTheme[]
+  include: SiteTheme[]
   overrides?: ThemeOverrides
+  /**
+   * In "select" mode, visitors who have not picked a theme follow their OS
+   * light/dark preference using these themes.
+   */
+  system?: { light: SiteTheme; dark: SiteTheme }
+  /** Theme used to color generated social and Open Graph cards. */
+  socialCard?: SiteTheme
 }
 
 export type SocialLinks = {

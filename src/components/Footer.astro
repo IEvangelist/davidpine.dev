@@ -18,8 +18,8 @@ const shortCommitSha = fullCommitSha.slice(0, 8)
 
 <footer class="site-footer">
   <div class="footer-statement">
-    <p class="ui-label">David Pine</p>
-    <p class="font-display">Notes on .NET, Aspire, open source, and building software.</p>
+    <p class="kicker kicker--ink">~/david-pine</p>
+    <p class="font-display">Notes on .NET, Aspire, open source, and <span class="hl">building software.</span></p>
   </div>
 
   <div class="footer-grid">
@@ -74,19 +74,23 @@ const shortCommitSha = fullCommitSha.slice(0, 8)
 <style>
   .site-footer {
     display: grid;
-    gap: clamp(3rem, 7vw, 6rem);
+    gap: clamp(2.5rem, 6vw, 4.5rem);
     margin-top: var(--section-space);
-    padding-block: clamp(4rem, 8vw, 7rem) 2rem;
-    border-top: 1px solid var(--theme-border);
+    margin-bottom: 1.5rem;
+    padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem) 1.5rem;
+    border: var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
   }
 
   .footer-statement p:last-child {
-    max-width: 13ch;
-    margin: 0.65rem 0 0;
-    font-size: clamp(2.5rem, 6vw, 6rem);
-    font-weight: 600;
-    line-height: 0.92;
-    letter-spacing: -0.055em;
+    max-width: 18ch;
+    margin: 1.25rem 0 0;
+    font-size: clamp(2.1rem, 5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    word-spacing: 0.14em;
     text-wrap: balance;
   }
 
@@ -97,19 +101,22 @@ const shortCommitSha = fullCommitSha.slice(0, 8)
   }
 
   .footer-heading {
-    margin: 0 0 1rem;
-    color: var(--theme-text-muted);
+    display: inline-block;
+    margin: 0 0 1.1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid var(--accent-1);
+    color: var(--ink);
     font-family: var(--font-mono);
     font-size: var(--text-xs-fluid);
-    font-weight: 600;
-    letter-spacing: 0.08em;
+    font-weight: 700;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
   }
 
   nav ul {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.65rem 2rem;
+    gap: 0.4rem 2rem;
     max-width: 30rem;
     margin: 0;
     padding: 0;
@@ -122,10 +129,39 @@ const shortCommitSha = fullCommitSha.slice(0, 8)
     list-style: none;
   }
 
-  nav a,
+  nav a {
+    display: inline-flex;
+    padding: 0.2rem 0.35rem 0.2rem 0;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm-fluid);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-out-expo),
+      color var(--duration-fast) var(--ease-out-expo),
+      padding var(--duration-fast) var(--ease-out-expo);
+  }
+
+  nav a::before {
+    margin-right: 0.5rem;
+    color: var(--accent-1);
+    content: '→';
+  }
+
+  nav a:hover {
+    padding-left: 0.35rem;
+    color: var(--on-accent-3);
+    background: var(--accent-3);
+  }
+
+  nav a:hover::before {
+    color: inherit;
+  }
+
   .footer-meta a {
-    color: var(--theme-foreground);
-    text-decoration-color: var(--theme-border-strong);
+    color: var(--ink);
+    text-decoration-thickness: 2px;
     text-underline-offset: 0.25rem;
   }
 
@@ -134,11 +170,11 @@ const shortCommitSha = fullCommitSha.slice(0, 8)
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
     gap: 1rem;
-    padding-right: 4.5rem;
     padding-top: 1.25rem;
-    border-top: 1px solid var(--theme-border);
+    border-top: var(--rule-dashed);
     color: var(--theme-text-muted);
-    font-size: var(--text-sm-fluid);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs-fluid);
   }
 
   .footer-meta-links,
@@ -151,12 +187,12 @@ const shortCommitSha = fullCommitSha.slice(0, 8)
   }
 
   .commit-link code {
-    padding: 0.15rem 0.35rem;
-    border: 1px solid var(--theme-border);
-    border-radius: 0.35rem;
-    color: var(--theme-accent);
-    background: var(--theme-surface);
+    padding: 0.1rem 0.35rem;
+    border: var(--border-thin);
+    color: var(--on-accent-3);
+    background: var(--accent-3);
     font-family: var(--font-mono);
+    font-weight: 700;
   }
 
   .search-tip {
@@ -170,23 +206,22 @@ const shortCommitSha = fullCommitSha.slice(0, 8)
 
   .search-tip kbd {
     min-width: 1.65rem;
-    padding: 0.2rem 0.4rem;
-    border: 1px solid var(--theme-border-strong);
-    border-radius: 0.35rem;
-    color: var(--theme-foreground);
-    background: var(--theme-surface);
-    box-shadow: inset 0 -2px 0 var(--theme-border);
+    padding: 0.15rem 0.4rem;
+    border: var(--border-thin);
+    color: var(--ink);
+    background: var(--paper);
+    box-shadow: 2px 2px 0 var(--shadow-color);
     font-family: var(--font-mono);
     font-size: 0.72rem;
+    font-weight: 700;
     text-align: center;
   }
 
   .uptime-link i {
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 50%;
+    width: 0.65rem;
+    height: 0.65rem;
+    border: 2px solid var(--ink);
     background: var(--theme-green);
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--theme-green) 14%, transparent);
   }
 
   @media (max-width: 47.99rem) {
@@ -198,7 +233,6 @@ const shortCommitSha = fullCommitSha.slice(0, 8)
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      padding-right: 0;
     }
 
     .search-tip,

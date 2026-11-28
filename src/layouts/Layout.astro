@@ -10,6 +10,7 @@ import ThemeToneLoader from '~/components/ThemeToneLoader.astro'
 import PointerEffects from '~/components/PointerEffects.astro'
 import siteConfig from '~/site.config'
 import { pick, resolveThemeColorStyles } from '~/utils'
+import { isSignatureTheme, signatureAccents } from '~/themes/signature'
 import crypto from 'crypto'
 import Color from 'color'
 
@@ -78,11 +79,23 @@ if (
 }
 let lightTheme = themeMode === 'light-dark-auto' ? includedThemes[0] : undefined
 let darkTheme = themeMode === 'light-dark-auto' ? includedThemes[1] : undefined
+const systemThemes =
+  themeMode === 'select' &&
+  siteConfig.themes.system &&
+  includedThemes.includes(siteConfig.themes.system.light) &&
+  includedThemes.includes(siteConfig.themes.system.dark)
+    ? siteConfig.themes.system
+    : undefined
 
 // Generate a hash to use for cache busting the theme settings in localStorage.
 const themeHash = crypto
   .createHash('md5')
-  .update(themeMode + defaultTheme + includedThemes.join(''))
+  .update(
+    themeMode +
+      defaultTheme +
+      includedThemes.join('') +
+      (systemThemes ? `${systemThemes.light}|${systemThemes.dark}` : ''),
+  )
   .digest('hex')
   .slice(0, 8) // Truncate to the first 8 characters
 
@@ -145,22 +158,45 @@ for (const [themeId, themeStyles] of Object.entries(resolvedThemes)) {
     [relevantStyles.heading2, relevantStyles.heading1, relevantStyles.accent].find(
       (candidate) => overlaySurfaceColor.contrast(Color(candidate)) >= 4.5,
     ) ?? overlayText
-  const onAccent = [
-    relevantStyles.foreground,
-    relevantStyles.background,
-    '#101114',
-    '#f7f7f5',
-  ]
-    .map(safeControlColor)
-    .reduce((best, candidate) =>
-      accent.contrast(Color(candidate)) > accent.contrast(Color(best)) ? candidate : best,
-    )
-  const colorScheme = Color(relevantStyles.background).isDark() ? 'dark' : 'light'
+  const pickOnColor = (fill: string) => {
+    const fillColor = Color(fill)
+    return [relevantStyles.foreground, relevantStyles.background, '#101114', '#f7f7f5']
+      .map(safeControlColor)
+      .reduce((best, candidate) =>
+        fillColor.contrast(Color(candidate)) > fillColor.contrast(Color(best))
+          ? candidate
+          : best,
+      )
+  }
+  const onAccent = pickOnColor(relevantStyles.accent)
+  // Secondary and tertiary fills for the brutalist palette (cyan-ish and yellow-ish by default).
+  const signatureAccent = isSignatureTheme(themeId) ? signatureAccents[themeId] : undefined
+  const accent2 =
+    signatureAccent?.accent2 ??
+    relevantStyles.cyan ??
+    relevantStyles.green ??
+    relevantStyles.accent
+  const accent3 =
+    signatureAccent?.accent3 ??
+    relevantStyles.yellow ??
+    relevantStyles.heading2 ??
+    relevantStyles.accent
+  const isDark = Color(relevantStyles.background).isDark()
+  // Hard offset shadows: ink on light themes, a deep accent glow on dark ones.
+  const hardShadow = isDark
+    ? accent.mix(Color(relevantStyles.background), 0.35).hex()
+    : relevantStyles.foreground
+  const colorScheme = isDark ? 'dark' : 'light'
   cssLines.push(`:root[data-theme="${themeId}"] {`)
   for (const [key, value] of Object.entries(relevantStyles)) {
     cssLines.push(`--theme-${key}: ${value};`)
   }
   cssLines.push(`--theme-on-accent: ${onAccent};`)
+  cssLines.push(`--theme-accent-2: ${accent2};`)
+  cssLines.push(`--theme-on-accent-2: ${pickOnColor(accent2)};`)
+  cssLines.push(`--theme-accent-3: ${accent3};`)
+  cssLines.push(`--theme-on-accent-3: ${pickOnColor(accent3)};`)
+  cssLines.push(`--theme-shadow-hard: ${hardShadow};`)
   cssLines.push(`--theme-overlay-surface: ${overlaySurface};`)
   cssLines.push(`--theme-overlay-text: ${overlayText};`)
   cssLines.push(`--theme-overlay-accent: ${overlayAccent};`)
@@ -178,6 +214,8 @@ let generatedCss: string = cssLines.join('\n')
   data-light-theme={lightTheme}
   data-theme-mode={themeMode}
   data-theme-hash={themeHash}
+  data-system-light={systemThemes?.light}
+  data-system-dark={systemThemes?.dark}
 >
   <head>
     <meta charset="UTF-8" />

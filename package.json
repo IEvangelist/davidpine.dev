@@ -5,6 +5,7 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
+    "dev:index": "pagefind --site dist --output-path public/pagefind",
     "build": "astro build",
     "postbuild": "npm run check:media && pagefind --site dist",
     "check:media": "node scripts/check-media.mjs",

@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets'
+import { Icon } from 'astro-icon/components'
 import type { FrontmatterImage } from '~/types'
 import heroPhoto from '~/assets/pics/111.jpg'
 
@@ -11,27 +12,40 @@ const { avatarImage } = Astro.props
 ---
 
 <section class="home-hero">
-  <div class="hero-copy" data-reveal>
-    <p class="ui-label">Software engineer / Author / Speaker</p>
-    <h1 class="display-title">Software in practice.</h1>
-    <p class="hero-lead">
+  <div class="hero-copy">
+    <p class="kicker kicker--ink hero-step">whoami: engineer, author, speaker</p>
+    <h1 class="hero-title hero-step">
+      Changing the world, <span class="hl">one line of code</span> at a time.<span
+        class="cursor"
+        aria-hidden="true"></span>
+    </h1>
+    <p class="hero-lead hero-step">
       I work on Aspire at Microsoft, maintain open-source projects, and write about .NET,
       AI, developer experience, and the web.
     </p>
-    <div class="hero-actions">
-      <a class="primary-action" href="/posts">Read the blog</a>
-      <a class="secondary-action" href="/about">About David</a>
+    <div class="hero-actions hero-step">
+      <a class="btn btn--primary primary-action" href="/posts">
+        Read the blog
+        <Icon name="ph:arrow-right-bold" aria-hidden="true" />
+      </a>
+      <a class="btn secondary-action" href="/about">About David</a>
     </div>
   </div>
 
-  <div class="hero-media" data-reveal style="--reveal-delay: 120ms">
-    <Image
-      priority
-      src={heroPhoto}
-      alt="David Pine speaking to an audience at a developer event"
-      widths={[640, 960, 1280]}
-      sizes="(max-width: 768px) 100vw, 48vw"
-    />
+  <div class="hero-media">
+    <figure class="hero-photo">
+      <div class="win-bar">
+        <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>~/talks/on-stage.jpg</span>
+      </div>
+      <Image
+        priority
+        src={heroPhoto}
+        alt="David Pine speaking to an audience at a developer event"
+        widths={[640, 960, 1280]}
+        sizes="(max-width: 768px) 100vw, 46vw"
+      />
+    </figure>
   </div>
 </section>
 
@@ -55,11 +69,11 @@ const { avatarImage } = Astro.props
 <style>
   .home-hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(22rem, 0.95fr);
+    grid-template-columns: minmax(0, 1.08fr) minmax(20rem, 0.92fr);
     min-height: calc(100dvh - 6.5rem);
     align-items: center;
-    gap: clamp(2rem, 6vw, 6.5rem);
-    padding-block: clamp(3.5rem, 8vh, 6rem);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    padding-block: clamp(3rem, 7vh, 5.5rem) clamp(4rem, 9vh, 7rem);
   }
 
   .hero-copy {
@@ -68,131 +82,68 @@ const { avatarImage } = Astro.props
     min-width: 0;
   }
 
-  .hero-copy .display-title {
-    max-width: 11ch;
-    font-family: var(--font-body);
-    font-size: clamp(3.35rem, 6.6vw, 6.4rem);
-    font-weight: 650;
-    line-height: 0.98;
-    letter-spacing: -0.03em;word-spacing: 0.08em;
+  .hero-title {
+    max-width: 15ch;
+    margin: clamp(1.25rem, 3vw, 2rem) 0 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 5.6vw, 5.75rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    word-spacing: 0.14em;
     text-wrap: balance;
   }
 
-  .hero-copy .ui-label {
-    margin: 0 0 clamp(1.5rem, 4vw, 3rem);
-    color: var(--theme-accent);
+  .hero-title .cursor {
+    width: 0.3em;
+    height: 0.78em;
+    margin-left: 0.1em;
   }
 
   .hero-lead {
-    max-width: 33rem;
-    margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
-    color: var(--theme-text-muted);
+    max-width: 34rem;
+    margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
+    color: var(--ink);
     font-size: var(--text-lead-fluid);
-    line-height: 1.42;
+    line-height: 1.5;
     text-wrap: pretty;
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 2rem;
-  }
-
-  .primary-action,
-  .secondary-action {
-    display: inline-flex;
-    min-height: 3.1rem;
-    align-items: center;
-    justify-content: center;
-    padding: 0.75rem 1.25rem;
-    border: 1px solid var(--theme-accent);
-    border-radius: var(--radius-control);
-    font-weight: 700;
-    text-decoration: none;
-    transition:
-      color var(--duration-fast) var(--ease-out-expo),
-      background-color var(--duration-fast) var(--ease-out-expo),
-      transform var(--duration-fast) var(--ease-out-expo);
-  }
-
-  .primary-action {
-    color: var(--theme-on-accent);
-    background: var(--theme-accent);
-  }
-
-  .secondary-action {
-    color: var(--theme-foreground);
-    background: transparent;
-  }
-
-  .primary-action:hover,
-  .secondary-action:hover {
-    color: var(--theme-surface);
-    background: var(--theme-foreground);
-  }
-
-  .primary-action:active,
-  .secondary-action:active {
-    transform: translateY(1px) scale(0.985);
+    gap: 1rem;
+    margin-top: 2.25rem;
   }
 
   .hero-media {
     position: relative;
     min-width: 0;
-    min-height: clamp(28rem, 67vh, 47rem);
-    padding: 3px;
-    overflow: visible;
-    border-radius: var(--radius-media);
-    background: conic-gradient(
-      from var(--hero-border-angle),
-      var(--theme-accent),
-      var(--theme-blue),
-      var(--theme-magenta),
-      var(--theme-yellow),
-      var(--theme-accent)
-    );
-    box-shadow:
-      0 0 0 1px color-mix(in oklab, var(--theme-accent) 28%, transparent),
-      0 0 2.75rem color-mix(in oklab, var(--theme-accent) 18%, transparent);
-    animation: hero-border-spin 8s linear infinite;
+    padding: 0 10px 10px 0;
   }
 
-  .hero-media::after {
-    position: absolute;
-    inset: 3px;
-    border: 1px solid var(--theme-border);
-    border-radius: inherit;
-    box-shadow: inset 0 0 0 1px
-      color-mix(in oklab, var(--theme-foreground) 8%, transparent);
-    content: '';
-    pointer-events: none;
+  .hero-photo {
+    position: relative;
+    margin: 0;
+    border: var(--border);
+    background: var(--accent-3);
+    box-shadow: var(--shadow-lg);
   }
 
-  .hero-media :global(img) {
+  .hero-photo :global(img) {
+    display: block;
     width: 100%;
-    height: 100%;
-    min-height: calc(clamp(28rem, 67vh, 47rem) - 6px);
-    border-radius: calc(var(--radius-media) - 3px);
+    height: clamp(24rem, 58vh, 40rem);
     object-fit: cover;
     object-position: 58% center;
-    transition: transform 900ms var(--ease-out-expo);
   }
 
-  .hero-media:hover :global(img) {
-    transform: scale(1.025);
-  }
-
-  @property --hero-border-angle {
-    syntax: '<angle>';
-    inherits: false;
-    initial-value: 0deg;
-  }
-
-  @keyframes hero-border-spin {
-    to {
-      --hero-border-angle: 360deg;
-    }
+  .hero-photo figcaption {
+    position: absolute;
+    top: -1rem;
+    right: 1.25rem;
+    rotate: 3deg;
   }
 
   .home-intro {
@@ -201,22 +152,25 @@ const { avatarImage } = Astro.props
     align-items: center;
     justify-content: center;
     gap: clamp(1.5rem, 5vw, 4rem);
-    padding-block: clamp(4.5rem, 9vw, 8rem);
-    border-block: 1px solid var(--theme-border);
+    padding: clamp(2rem, 5vw, 3.5rem);
+    border: var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow);
   }
 
   .intro-avatar {
     width: 100%;
     aspect-ratio: 1;
-    border-radius: 50%;
+    border: var(--border);
+    background: var(--accent-3);
+    box-shadow: 5px 5px 0 var(--accent-1);
     object-fit: cover;
-    filter: saturate(0.86);
   }
 
   .intro-copy {
     margin: 0;
     font-size: var(--text-lead-fluid);
-    line-height: 1.5;
+    line-height: 1.55;
   }
 
   .intro-copy :global(p:first-child) {
@@ -227,31 +181,63 @@ const { avatarImage } = Astro.props
     margin-bottom: 1.5rem;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-step,
+    .hero-photo {
+      animation: hero-in 600ms var(--ease-out-expo) both;
+    }
+
+    .hero-step:nth-child(2) {
+      animation-delay: 70ms;
+    }
+
+    .hero-step:nth-child(3) {
+      animation-delay: 140ms;
+    }
+
+    .hero-step:nth-child(4) {
+      animation-delay: 210ms;
+    }
+
+    .hero-photo {
+      animation-delay: 160ms;
+    }
+
+    @keyframes hero-in {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+
   @media (max-width: 63.99rem) {
     .home-hero {
-      grid-template-columns: 1fr 0.92fr;
+      grid-template-columns: 1fr;
+      min-height: auto;
     }
 
     .hero-media {
-      min-height: 31rem;
+      max-width: 40rem;
     }
   }
 
   @media (max-width: 47.99rem) {
     .home-hero {
-      grid-template-columns: 1fr;
-      min-height: auto;
-      padding-top: 4.5rem;
+      padding-top: 2.5rem;
     }
 
-    .hero-copy .display-title {
-      max-width: 11ch;
-      font-size: clamp(3rem, 15vw, 4.65rem);
-      letter-spacing: -0.042em;
+    .hero-title {
+      font-size: clamp(2.4rem, 11vw, 3.6rem);
     }
 
-    .hero-media {
-      min-height: 26rem;
+    .hero-photo :global(img) {
+      height: 22rem;
     }
 
     .home-intro {
@@ -261,16 +247,6 @@ const { avatarImage } = Astro.props
 
     .intro-avatar {
       width: 7.5rem;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-media {
-      animation: none;
-    }
-
-    .hero-media:hover :global(img) {
-      transform: none;
     }
   }
 </style>

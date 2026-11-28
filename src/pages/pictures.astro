@@ -83,7 +83,8 @@ const imageClass = (image: ImageMetadata) => {
     grid-column: 1 / -1;
     grid-row: span 4;
     overflow: hidden;
-    border-radius: var(--radius-media);
+    border: var(--border);
+    box-shadow: var(--shadow-lg);
   }
 
   .lead-picture :global(img) {
@@ -100,14 +101,24 @@ const imageClass = (image: ImageMetadata) => {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     grid-auto-rows: clamp(7rem, 10vw, 10rem);
     grid-auto-flow: dense;
-    gap: 0.55rem;
+    gap: 1rem;
+    padding: 0 10px 10px 0;
   }
 
   .gallery-item {
     grid-column: span 3;
     grid-row: span 2;
     overflow: hidden;
-    border-radius: var(--radius-media);
+    border: var(--border-thin);
+    box-shadow: 4px 4px 0 var(--shadow-color);
+    transition:
+      translate var(--duration-press) var(--ease-snap),
+      box-shadow var(--duration-press) var(--ease-snap);
+  }
+
+  .gallery-item:hover {
+    translate: -2px -2px;
+    box-shadow: 6px 6px 0 var(--accent-1);
   }
 
   .gallery-item--wide {

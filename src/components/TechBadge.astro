@@ -17,43 +17,44 @@ const { name, icon } = Astro.props
 <style>
   .tech-badge {
     display: grid;
-    grid-template-rows: 4rem auto;
-    gap: 1.25rem;
-    width: clamp(10.5rem, 17vw, 13rem);
-    min-height: 10.5rem;
-    padding: 1.25rem;
-    border: 1px solid color-mix(in oklab, var(--badge-color) 32%, var(--theme-border));
-    border-radius: var(--radius-panel);
-    color: var(--theme-foreground);
-    background: var(--theme-surface);
+    grid-template-rows: 3.5rem auto;
+    gap: 1.1rem;
+    width: clamp(10rem, 16vw, 12.5rem);
+    min-height: 9.5rem;
+    padding: 1.1rem;
+    border: var(--border-thin);
+    color: var(--ink);
+    background: var(--paper);
+    box-shadow: 4px 4px 0 var(--shadow-color);
     transition:
-      border-color var(--duration-fast) var(--ease-out-expo),
-      color var(--duration-fast) var(--ease-out-expo),
-      transform var(--duration-fast) var(--ease-out-expo);
+      translate var(--duration-press) var(--ease-snap),
+      box-shadow var(--duration-press) var(--ease-snap),
+      background-color var(--duration-fast) var(--ease-out-expo);
   }
 
   .tech-badge:hover {
-    border-color: var(--badge-color);
-    color: var(--badge-color);
-    background: color-mix(in oklab, var(--badge-color) 9%, var(--theme-surface));
-    transform: translateY(-0.2rem);
+    translate: -2px -2px;
+    background: color-mix(in oklab, var(--badge-color) 10%, var(--paper));
+    box-shadow: 6px 6px 0 var(--badge-color, var(--shadow-color));
   }
 
   svg {
-    width: 4rem;
-    height: 4rem;
+    width: 3.5rem;
+    height: 3.5rem;
     color: var(--badge-color);
   }
 
   span {
     align-self: end;
-    font-weight: 650;
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    font-weight: 700;
     line-height: 1.2;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .tech-badge:hover {
-      transform: none;
+      translate: none;
     }
   }
 </style>

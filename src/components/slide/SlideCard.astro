@@ -68,61 +68,28 @@ function formatDate(date: Date): string {
     width: 100%;
     min-width: 0;
     flex-direction: column;
-    border: 2px solid var(--retro-border);
-    background: var(--retro-panel);
-    box-shadow: var(--retro-shadow);
+    border: var(--border);
+    background: var(--paper);
+    box-shadow: var(--shadow);
     transition:
-      translate 140ms ease,
-      box-shadow 140ms ease;
+      translate var(--duration-press) var(--ease-snap),
+      box-shadow var(--duration-press) var(--ease-snap);
   }
 
   :global([data-slide-card]:hover) .slide-card,
   :global([data-slide-card]:focus-visible) .slide-card {
     translate: -3px -3px;
-    box-shadow: 9px 9px 0 0 var(--retro-shadow-color);
+    box-shadow: 9px 9px 0 var(--accent-1);
   }
 
   .slide-card-cover {
     position: relative;
-    min-height: clamp(17rem, 28vw, 22rem);
+    min-height: clamp(15rem, 24vw, 19rem);
     overflow: hidden;
-    border-bottom: 2px solid var(--retro-border);
-    background:
-      linear-gradient(
-        135deg,
-        color-mix(in oklab, var(--retro-primary) 18%, transparent),
-        transparent 48%
-      ),
-      linear-gradient(
-        0deg,
-        color-mix(in oklab, var(--retro-secondary) 8%, transparent),
-        transparent 36%
-      ),
-      color-mix(in oklab, var(--theme-background) 72%, var(--theme-foreground) 28%);
-  }
-
-  .slide-card-cover::before,
-  .slide-card-cover::after {
-    position: absolute;
-    content: '';
-    pointer-events: none;
-  }
-
-  .slide-card-cover::before {
-    inset: 0;
-    background-image:
-      linear-gradient(var(--retro-grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--retro-grid) 1px, transparent 1px);
-    background-size: 24px 24px;
-  }
-
-  .slide-card-cover::after {
-    right: 1rem;
-    bottom: 1rem;
-    width: 4rem;
-    height: 4rem;
-    border-right: 2px solid var(--retro-secondary);
-    border-bottom: 2px solid var(--retro-secondary);
+    border-bottom: var(--border);
+    color: var(--paper);
+    background: var(--graph-paper), var(--ink);
+    --grid-tint: var(--paper);
   }
 
   .slide-card-window {
@@ -131,7 +98,7 @@ function formatDate(date: Date): string {
     display: grid;
     min-height: inherit;
     align-content: center;
-    gap: 0.65rem;
+    gap: 0.75rem;
     padding: clamp(1.25rem, 3vw, 1.75rem);
   }
 
@@ -143,60 +110,64 @@ function formatDate(date: Date): string {
   }
 
   .slide-card-window h2 {
-    max-width: 12ch;
-    color: var(--retro-secondary);
-    font-size: clamp(1.9rem, 5vw, 3.15rem);
-    font-weight: 900;
-    letter-spacing: 0.05em;
-    line-height: 1.05;
-    text-transform: uppercase;
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+    overflow-wrap: break-word;
     text-wrap: balance;
   }
 
   .slide-card-eyebrow {
-    color: var(--theme-text-light);
-    font-size: 0.78rem;
-    font-weight: 900;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    color: var(--accent-2);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .slide-card-eyebrow::before {
+    color: var(--accent-1);
+    content: '\276F  ';
   }
 
   .slide-card-description {
-    max-width: 34ch;
-    color: var(--theme-text-light);
-    font-size: 0.95rem;
-    line-height: 1.45;
+    max-width: 40ch;
+    color: color-mix(in oklab, var(--paper) 78%, var(--ink));
+    font-size: 0.92rem;
+    line-height: 1.5;
   }
 
   .slide-card-rail {
     position: absolute;
-    right: 1rem;
     top: 1rem;
+    right: 1rem;
     z-index: 1;
     display: flex;
-    gap: 0.35rem;
+    gap: 0.3rem;
   }
 
   .slide-card-rail span {
-    width: 1.65rem;
-    height: 0.55rem;
-    border: 2px solid var(--retro-border);
-    background: var(--retro-primary);
-    box-shadow: var(--retro-shadow-sm);
+    width: 0.62rem;
+    height: 0.62rem;
+    border: 2px solid var(--paper);
+    background: var(--accent-1);
   }
 
   .slide-card-rail span:nth-child(2) {
-    background: var(--retro-secondary);
+    background: var(--accent-2);
   }
 
   .slide-card-rail span:nth-child(3) {
-    background: var(--retro-green);
+    background: var(--accent-3);
   }
 
   .slide-card-meta {
     display: grid;
-    gap: 0.85rem;
-    padding: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem 1rem;
+    padding: 1rem 1.1rem 1.15rem;
   }
 
   .slide-card-meta div {
@@ -204,41 +175,41 @@ function formatDate(date: Date): string {
     gap: 0.2rem;
   }
 
-  .slide-card-meta span,
-  .slide-card-meta strong,
-  .slide-card-tags {
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
   .slide-card-meta span {
-    color: var(--retro-muted);
-    font-size: 0.68rem;
-    font-weight: 900;
+    color: var(--theme-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
   }
 
   .slide-card-meta strong {
-    color: var(--theme-foreground);
-    font-size: 0.82rem;
-    font-weight: 900;
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 700;
   }
 
   .slide-card-tags {
+    grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
     gap: 0.45rem;
     padding: 0;
-    color: var(--theme-foreground);
-    font-size: 0.68rem;
-    font-weight: 900;
     list-style: none;
   }
 
   .slide-card-tags li {
-    border: 2px solid var(--retro-border);
-    background: var(--retro-primary);
-    color: var(--retro-on-accent);
-    box-shadow: var(--retro-shadow-sm);
-    padding: 0.25rem 0.4rem;
+    padding: 0.15rem 0.45rem;
+    border: var(--border-thin);
+    color: var(--ink);
+    background: var(--paper);
+    box-shadow: 2px 2px 0 var(--shadow-color);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .slide-card-tags li::before {
+    color: var(--accent-1);
+    content: '#';
   }
 </style>

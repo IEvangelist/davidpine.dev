@@ -114,26 +114,10 @@ const globeStops = stops.flatMap(({ id, location }) =>
     left: 50%;
     width: min(70vw, 34rem);
     aspect-ratio: 1;
-    border: 2px solid color-mix(in oklab, var(--theme-accent) 58%, transparent);
+    border: 2px solid color-mix(in oklab, var(--ink) 45%, transparent);
     border-radius: 50%;
-    background:
-      repeating-radial-gradient(
-        ellipse at center,
-        transparent 0 11%,
-        color-mix(in oklab, var(--theme-accent) 22%, transparent) 11.3% 11.8%,
-        transparent 12% 22%
-      ),
-      repeating-linear-gradient(
-        90deg,
-        transparent 0 15%,
-        color-mix(in oklab, var(--theme-accent) 20%, transparent) 15.2% 15.6%,
-        transparent 16% 30%
-      ),
-      color-mix(in oklab, var(--theme-surface-raised) 48%, transparent);
-    box-shadow:
-      inset -2rem -1rem 4rem color-mix(in oklab, var(--theme-background) 72%, transparent),
-      0 2rem 6rem color-mix(in oklab, var(--theme-foreground) 16%, transparent);
-    opacity: 0.72;
+    background: color-mix(in oklab, var(--accent-1) 8%, transparent);
+    opacity: 0.8;
     transform: translate(-50%, -50%);
     transition: opacity 300ms ease;
   }
@@ -142,7 +126,7 @@ const globeStops = stops.flatMap(({ id, location }) =>
   .speaking-globe__fallback::after,
   .speaking-globe__fallback span {
     position: absolute;
-    border: 1px solid color-mix(in oklab, var(--theme-accent) 30%, transparent);
+    border: 1px solid color-mix(in oklab, var(--ink) 22%, transparent);
     border-radius: 50%;
     content: '';
   }
@@ -202,18 +186,18 @@ const globeStops = stops.flatMap(({ id, location }) =>
     align-items: center;
     gap: 0.4rem;
     max-width: min(15rem, 46vw);
-    border: 1px solid color-mix(in oklab, var(--theme-overlay-text) 20%, transparent);
-    border-radius: var(--radius-control);
-    background: var(--theme-overlay-surface);
-    box-shadow: 0 10px 30px color-mix(in oklab, var(--theme-shadow) 78%, transparent);
-    color: var(--theme-overlay-text);
-    font-size: clamp(0.64rem, 1.2vw, 0.76rem);
-    font-weight: 720;
+    border: var(--border-thin);
+    border-radius: 0;
+    background: var(--paper);
+    box-shadow: 3px 3px 0 var(--shadow-color);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: clamp(0.66rem, 1.2vw, 0.78rem);
+    font-weight: 700;
     line-height: 1;
-    padding: 0.44rem 0.58rem;
+    padding: 0.42rem 0.55rem;
     pointer-events: none;
     white-space: nowrap;
-    backdrop-filter: blur(12px);
   }
 
   .speaking-globe__place::before {
@@ -234,7 +218,9 @@ const globeStops = stops.flatMap(({ id, location }) =>
   }
 
   .speaking-globe__place--destination {
-    border-color: color-mix(in oklab, var(--theme-accent) 70%, var(--theme-border));
+    color: var(--paper);
+    background: var(--ink);
+    box-shadow: 3px 3px 0 var(--accent-1);
     transform: translate(0.7rem, -120%);
   }
 

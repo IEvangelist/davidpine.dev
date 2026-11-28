@@ -14,35 +14,39 @@ const { tags } = Astro.props
 
 <style>
   .tags {
+    position: relative;
+    z-index: 2;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem 0.8rem;
+    gap: 0.5rem;
     margin-top: 1rem;
   }
 
   a {
-    color: color-mix(in oklab, var(--tag-color) 66%, var(--theme-foreground));
+    display: inline-flex;
+    padding: 0.2rem 0.5rem;
+    border: var(--border-thin);
+    color: var(--ink);
+    background: var(--paper);
+    box-shadow: 2px 2px 0 var(--shadow-color);
     font-family: var(--font-mono);
     font-size: var(--text-xs-fluid);
-    text-decoration-color: var(--theme-border-strong);
-    text-underline-offset: 0.25rem;
-    --tag-color: var(--theme-accent);
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      translate var(--duration-press) var(--ease-snap),
+      box-shadow var(--duration-press) var(--ease-snap),
+      background-color var(--duration-fast) var(--ease-out-expo),
+      color var(--duration-fast) var(--ease-out-expo);
+    --tag-color: var(--accent-1);
   }
 
-  a:nth-child(5n + 2) {
+  a:nth-child(3n + 2) {
+    --tag-color: var(--accent-2);
+  }
+
+  a:nth-child(3n + 3) {
     --tag-color: var(--theme-blue);
-  }
-
-  a:nth-child(5n + 3) {
-    --tag-color: var(--theme-magenta);
-  }
-
-  a:nth-child(5n + 4) {
-    --tag-color: var(--theme-green);
-  }
-
-  a:nth-child(5n + 5) {
-    --tag-color: var(--theme-yellow);
   }
 
   a::before {
@@ -51,6 +55,13 @@ const { tags } = Astro.props
   }
 
   a:hover {
-    color: var(--theme-foreground);
+    translate: -1px -1px;
+    color: var(--on-accent-3);
+    background: var(--accent-3);
+    box-shadow: 3px 3px 0 var(--shadow-color);
+  }
+
+  a:hover::before {
+    color: inherit;
   }
 </style>

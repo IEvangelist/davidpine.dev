@@ -40,6 +40,7 @@ const formatDate = (date?: string) =>
 
 <section class="media-archive" id="media-archive" aria-labelledby="media-archive-title">
   <header>
+    <p class="kicker kicker--alt">~/media/archive</p>
     <h2 id="media-archive-title">Complete media archive</h2>
     <p>
       {entries.length} videos, conversations, articles, and features, grouped by format.
@@ -87,15 +88,15 @@ const formatDate = (date?: string) =>
   .media-archive {
     display: grid;
     width: min(100%, 72rem);
-    gap: clamp(1.5rem, 4vw, 3rem);
+    gap: clamp(1.5rem, 4vw, 2.5rem);
     margin-inline: auto;
-    padding-block: clamp(3rem, 8vw, 7rem);
+    padding-block: clamp(3rem, 7vw, 6rem);
   }
 
   .media-archive > header {
     display: grid;
     max-width: 58rem;
-    gap: 0.75rem;
+    gap: 1rem;
   }
 
   .media-archive h2,
@@ -104,75 +105,97 @@ const formatDate = (date?: string) =>
   }
 
   .media-archive h2 {
-    max-width: 14ch;
-    color: var(--theme-heading1);
+    max-width: 16ch;
+    color: var(--ink);
     font-family: var(--font-display);
     font-size: clamp(2.25rem, 5.5vw, 4.5rem);
-    font-weight: 600;
-    letter-spacing: -0.02em;word-spacing: 0.08em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     line-height: 1;
   }
 
-  .media-archive > header p {
+  .media-archive > header p:not(.kicker) {
     max-width: 62ch;
-    color: var(--theme-text-light);
+    color: var(--theme-text-muted);
     font-size: 1.05rem;
     line-height: 1.6;
   }
 
   .media-archive__groups {
     display: grid;
-    gap: 1rem;
+    gap: 0.9rem;
   }
 
   .media-archive details {
-    overflow: hidden;
-    border: 1px solid var(--theme-border);
-    border-radius: var(--radius-panel);
-    background: var(--theme-surface);
-    box-shadow: 0 12px 36px var(--theme-shadow);
+    border: var(--border);
+    background: var(--paper);
+    box-shadow: var(--shadow-sm);
   }
 
   .media-archive summary {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 1rem;
+    padding: 0.8rem 1rem;
+    color: var(--ink);
     cursor: pointer;
-    padding: 1rem 1.1rem;
-    color: var(--theme-foreground);
-    font-size: 1rem;
     font-family: var(--font-display);
-    font-weight: 600;
+    font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+    font-weight: 700;
     list-style: none;
+    transition: background-color 180ms ease;
   }
 
   .media-archive summary::-webkit-details-marker {
     display: none;
   }
 
+  .media-archive summary::before {
+    color: var(--accent-1);
+    content: '\276F';
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    transition: rotate 180ms var(--ease-out-expo);
+  }
+
+  .media-archive details[open] summary {
+    color: var(--paper);
+    background: var(--ink);
+  }
+
+  .media-archive details[open] summary::before {
+    rotate: 90deg;
+  }
+
+  .media-archive summary:hover {
+    background: color-mix(in oklab, var(--accent-3) 30%, var(--paper));
+  }
+
+  .media-archive details[open] summary:hover {
+    background: var(--ink);
+  }
+
   .media-archive summary span:last-child {
-    display: grid;
-    min-width: 2.25rem;
-    min-height: 2.25rem;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--theme-accent);
-    color: var(--theme-on-accent);
-    font-family: var(--font-body);
-    font-size: 0.8rem;
+    margin-left: auto;
+    padding: 0.15rem 0.45rem;
+    border: var(--border-thin);
+    color: var(--ink);
+    background: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
   }
 
   .media-archive__group {
     display: grid;
-    gap: 1.25rem;
-    border-top: 1px solid var(--theme-border);
-    padding: clamp(1rem, 2.5vw, 1.5rem);
+    gap: 0.75rem;
+    border-top: var(--border);
+    padding: clamp(1rem, 2.5vw, 1.4rem) clamp(0.85rem, 2.5vw, 1.5rem) 0.6rem;
   }
 
   .media-archive__group > p {
     max-width: 62ch;
-    color: var(--theme-text-light);
+    color: var(--theme-text-muted);
   }
 
   .media-archive ol {
@@ -185,29 +208,33 @@ const formatDate = (date?: string) =>
 
   .media-archive li {
     break-inside: avoid;
-    margin: 0 0 1.1rem;
+    margin: 0;
+    border-bottom: var(--rule-dashed);
   }
 
   .media-archive li a {
     display: grid;
-    gap: 0.35rem;
-    color: var(--theme-foreground);
+    gap: 0.3rem;
+    padding: 0.75rem 0.4rem;
+    color: var(--ink);
     line-height: 1.35;
-    text-decoration-color: var(--theme-accent);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.2em;
+    text-decoration: none;
+    transition: background-color 180ms ease;
+  }
+
+  .media-archive li a span {
+    font-weight: 600;
   }
 
   .media-archive li a:hover {
-    color: var(--theme-accent);
+    background: color-mix(in oklab, var(--accent-3) 35%, var(--paper));
   }
 
   .media-archive li small {
-    color: var(--theme-text-light);
-    font-size: 0.78rem;
-    font-weight: 650;
-    text-decoration: none;
-    text-transform: uppercase;
+    color: var(--theme-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
   }
 
   @media (max-width: 640px) {

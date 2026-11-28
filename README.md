@@ -13,6 +13,7 @@ Senior Software Engineer at Microsoft working on [Aspire](https://aspire.dev). F
 ## ✨ Site Features
 
 - Built with [Astro](https://astro.build/) and [MultiTerm theme](https://github.com/stelcodes/multiterm-astro)
+- Neo-brutalist design with signature Pine palettes (`pine-paper` and `pine-ink`, defined in `src/themes/signature.ts`) that follow the visitor's OS light/dark setting until they pick a theme
 - Multiple color scheme support with Shiki themes
 - GitHub comment integration via Giscus
 - RSS feed and sitemap
@@ -31,6 +32,13 @@ npm install
 
 ```bash
 npm run dev
+```
+
+Search is indexed at build time. To try it in the dev server, build once and copy the
+index into the (gitignored) `public/pagefind` folder:
+
+```bash
+npm run build && npm run dev:index
 ```
 
 **Build the Site**:

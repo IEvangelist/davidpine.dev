@@ -46,9 +46,10 @@ const avatar = await sharp(resolve(siteConfig.socialCardAvatarImage))
   .toBuffer()
 const avatarUrl = `data:image/png;base64,${avatar.toString('base64')}`
 const theme =
-  siteConfig.themes.default === 'auto'
+  siteConfig.themes.socialCard ??
+  (siteConfig.themes.default === 'auto'
     ? siteConfig.themes.include[0]
-    : siteConfig.themes.default
+    : siteConfig.themes.default)
 const styles = (await resolveThemeColorStyles([theme], siteConfig.themes.overrides))[
   theme
 ]
