@@ -168,11 +168,12 @@ const imagePlaceholder = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAAC
       projectGroups.map((group, groupIndex) => (
         <section class="project-chapter" aria-labelledby={group.id}>
           <header class="chapter-header" data-reveal>
+            <p class="kicker">~/projects/{group.id}</p>
             <div class="chapter-heading">
               <h2 id={group.id}>{group.title}</h2>
-              <span>{group.projects.length} projects</span>
+              <span class="chapter-count">{group.projects.length} projects</span>
             </div>
-            <p>{group.description}</p>
+            <p class="chapter-description">{group.description}</p>
           </header>
 
           <ul class="project-grid" data-count={group.projects.length} role="list">
@@ -186,6 +187,14 @@ const imagePlaceholder = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAAC
                   data-reveal
                 >
                   <article class="project-card">
+                    <div class="win-bar">
+                      <span class="win-dots" aria-hidden="true">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                      <span>{project.repoPath}</span>
+                    </div>
                     <div class="project-visual">
                       <span class="project-visual-fallback" aria-hidden="true">
                         Preview unavailable
@@ -217,11 +226,6 @@ const imagePlaceholder = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAAC
                     </div>
 
                     <div class="project-copy">
-                      <span class="repo-path">
-                        <Icon name="ph:git-fork" aria-hidden="true" />
-                        {project.repoPath}
-                      </span>
-
                       <h3>{project.name}</h3>
                       <p class="project-description">{project.description}</p>
 
@@ -230,7 +234,7 @@ const imagePlaceholder = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAAC
                           href={project.pagesUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="project-link project-link--primary"
+                          class="btn btn--primary project-link"
                           aria-label={`View ${project.name} project`}
                         >
                           <span>View project</span>
@@ -240,7 +244,7 @@ const imagePlaceholder = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAAC
                           href={project.repoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="project-link project-link--secondary"
+                          class="btn project-link"
                           aria-label={`View ${project.name} source on GitHub`}
                         >
                           <GitHubMark aria-hidden="true" />
@@ -259,6 +263,7 @@ const imagePlaceholder = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAAC
 
     <footer class="project-coda" data-reveal>
       <div>
+        <p class="kicker kicker--ink">~/github</p>
         <h2>More built in public.</h2>
         <p>Browse the complete repository list on GitHub.</p>
       </div>
@@ -266,7 +271,7 @@ const imagePlaceholder = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAAC
         href="https://github.com/IEvangelist?tab=repositories"
         target="_blank"
         rel="noopener noreferrer"
-        class="project-coda-link"
+        class="btn btn--primary project-coda-link"
       >
         <GitHubMark aria-hidden="true" />
         <span>Explore GitHub</span>
@@ -400,83 +405,83 @@ const imagePlaceholder = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAAC
 </script>
 
 <style>
-  :global(.page-header) {
-    border-image: none;
-    border-bottom-color: color-mix(
-      in oklab,
-      var(--theme-overlay-accent) 48%,
-      transparent
-    );
-    padding-block: clamp(4.5rem, 8vw, 6rem);
-  }
-
-  :global(.page-header h1),
-  :global(.page-header p) {
-    color: var(--theme-overlay-text);
-  }
-
   .projects-page {
     display: grid;
-    gap: clamp(5rem, 9vw, 8rem);
-    padding-block: clamp(3rem, 6vw, 5rem) clamp(5rem, 10vw, 8rem);
+    gap: clamp(4rem, 8vw, 6.5rem);
+    padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
   }
 
   .project-chapter {
     display: grid;
-    gap: clamp(1.5rem, 3vw, 2.5rem);
+    gap: clamp(1.75rem, 3vw, 2.5rem);
+    --chapter-color: var(--accent-1);
+  }
+
+  .project-chapter:nth-child(3n + 2) {
+    --chapter-color: var(--accent-2);
+  }
+
+  .project-chapter:nth-child(3n + 3) {
+    --chapter-color: var(--accent-3);
   }
 
   .chapter-header {
     display: grid;
-    gap: 0.8rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid
-      color-mix(in oklab, var(--theme-overlay-text) 28%, transparent);
+    justify-items: start;
+    gap: 0.9rem;
+    max-width: 52rem;
+  }
+
+  .chapter-header .kicker {
+    --kicker-caret: var(--chapter-color);
   }
 
   .chapter-heading {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
   }
 
   .chapter-heading h2 {
     margin: 0;
-    color: var(--theme-overlay-text);
+    color: var(--ink);
     font-family: var(--font-display);
-    font-size: clamp(2rem, 1.55rem + 1.8vw, 3.35rem);
-    font-weight: 600;
-    line-height: 0.98;
-    letter-spacing: -0.025em;word-spacing: 0.08em;
+    font-size: clamp(2rem, 1.55rem + 1.8vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
-  .chapter-heading span {
-    flex: 0 0 auto;
-    color: var(--theme-overlay-accent);
+  .chapter-count {
+    padding: 0.2rem 0.5rem;
+    border: var(--border-thin);
+    color: var(--paper);
+    background: var(--ink);
+    box-shadow: 3px 3px 0 var(--chapter-color);
     font-family: var(--font-mono);
     font-size: var(--text-xs-fluid);
-    font-weight: 650;
+    font-weight: 700;
   }
 
-  .chapter-header > p {
-    max-width: 58ch;
+  .chapter-description {
+    max-width: 60ch;
     margin: 0;
-    color: var(--theme-overlay-text);
-    font-size: var(--text-sm-fluid);
+    color: var(--theme-text-muted);
+    font-size: var(--text-body-fluid);
     line-height: 1.55;
     text-wrap: pretty;
   }
 
   .project-grid {
-    --project-gap: clamp(1.1rem, 2vw, 1.75rem);
+    --project-gap: clamp(1.25rem, 2.2vw, 2rem);
 
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--project-gap);
     margin: 0;
-    padding: 0;
+    padding: 0 10px 10px 0;
   }
 
   .project-cell {
@@ -489,18 +494,21 @@ const imagePlaceholder = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAAC
     display: flex;
     height: 100%;
     min-width: 0;
-    overflow: hidden;
     flex-direction: column;
-    border: 1px solid color-mix(in oklab, var(--theme-overlay-text) 24%, transparent);
-    border-radius: var(--radius-media);
-    background: var(--theme-overlay-surface);
-    box-shadow:
-      inset 0 1px 0 color-mix(in oklab, var(--theme-foreground) 8%, transparent),
-      0 1rem 2.75rem color-mix(in oklab, var(--theme-shadow) 82%, transparent);
+    border: var(--border);
+    background: var(--paper);
+    box-shadow: var(--shadow);
     transition:
-      transform var(--duration-medium) var(--ease-out-expo),
-      border-color var(--duration-medium) var(--ease-out-expo),
-      box-shadow var(--duration-medium) var(--ease-out-expo);
+      translate 90ms var(--ease-snap),
+      box-shadow 90ms var(--ease-snap);
+  }
+
+  .project-card .win-bar {
+    border-bottom: var(--border);
+  }
+
+  .project-card .win-bar > span:last-child {
+    font-size: 0.78rem;
   }
 
   .project-visual {
@@ -509,13 +517,12 @@ const imagePlaceholder = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAAC
     aspect-ratio: 16 / 9;
     overflow: hidden;
     place-items: center;
-    border-bottom: 1px solid
-      color-mix(in oklab, var(--theme-overlay-text) 18%, transparent);
-    background: var(--theme-surface-strong);
+    border-bottom: var(--border);
+    background: var(--surface);
   }
 
   .project-visual-fallback {
-    color: var(--theme-overlay-text);
+    color: var(--theme-text-muted);
     font-family: var(--font-mono);
     font-size: var(--text-xs-fluid);
     opacity: 0;
@@ -527,15 +534,16 @@ const imagePlaceholder = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAAC
 
   .project-image {
     position: absolute;
-    inset: 0.45rem 0.8rem;
+    inset: 0;
     display: block;
-    width: calc(100% - 1.6rem);
-    height: calc(100% - 0.9rem);
-    object-fit: contain;
-    object-position: left top;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
     opacity: 0;
-    border-radius: calc(var(--radius-media) - 0.45rem);
-    transition: opacity 280ms ease;
+    transition:
+      opacity 280ms ease,
+      transform 700ms var(--ease-out-expo);
   }
 
   .project-image[data-image-ready='true'],
@@ -551,188 +559,107 @@ const imagePlaceholder = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAAC
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 0.9rem;
+    gap: 0.85rem;
     padding: clamp(1.1rem, 2vw, 1.5rem);
-  }
-
-  .repo-path {
-    display: inline-flex;
-    min-width: 0;
-    align-items: center;
-    gap: 0.4rem;
-    color: var(--theme-overlay-text);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs-fluid);
-    overflow-wrap: anywhere;
-  }
-
-  .repo-path :global(svg) {
-    width: 0.9rem;
-    height: 0.9rem;
-    flex: 0 0 auto;
   }
 
   .project-copy h3 {
     margin: 0;
-    color: var(--theme-overlay-text);
+    color: var(--ink);
     font-family: var(--font-display);
-    font-size: clamp(1.55rem, 1.3rem + 0.75vw, 2.2rem);
-    font-weight: 600;
+    font-size: clamp(1.45rem, 1.2rem + 0.7vw, 2rem);
+    font-weight: 700;
     line-height: 1.05;
-    letter-spacing: -0.025em;word-spacing: 0.08em;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
   .project-description {
     max-width: 58ch;
     margin: 0;
-    color: var(--theme-overlay-text);
+    color: var(--theme-text-muted);
     font-size: var(--text-sm-fluid);
-    line-height: 1.58;
+    line-height: 1.6;
     text-wrap: pretty;
   }
 
   .project-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.55rem;
+    gap: 0.75rem;
     margin-top: auto;
-    padding-top: 0.4rem;
+    padding-top: 0.5rem;
   }
 
-  .project-link,
-  .project-coda-link {
-    display: inline-flex;
-    min-height: 2.75rem;
-    align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-    border: 1px solid transparent;
-    border-radius: var(--radius-control);
-    font-size: 0.9rem;
-    font-weight: 720;
-    line-height: 1;
-    padding: 0.72rem 1rem;
-    text-decoration: none;
-    white-space: nowrap;
-    transition:
-      transform var(--duration-fast) var(--ease-out-expo),
-      background-color var(--duration-fast) ease,
-      border-color var(--duration-fast) ease;
+  .project-actions .btn {
+    min-height: 2.5rem;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.84rem;
   }
 
   .project-link :global(svg),
   .project-coda-link :global(svg) {
     width: 1rem;
     height: 1rem;
-    flex: 0 0 auto;
-  }
-
-  .project-link--primary,
-  .project-coda-link {
-    border-color: var(--theme-overlay-accent);
-    background: var(--theme-overlay-accent);
-    color: var(--theme-overlay-surface);
-  }
-
-  .project-link--secondary {
-    border-color: color-mix(in oklab, var(--theme-overlay-text) 36%, transparent);
-    background: transparent;
-    color: var(--theme-overlay-text);
-  }
-
-  .project-link:focus-visible,
-  .project-coda-link:focus-visible {
-    outline: 3px solid var(--theme-overlay-accent);
-    outline-offset: 3px;
-  }
-
-  .project-link:active,
-  .project-coda-link:active {
-    transform: translateY(1px) scale(0.98);
   }
 
   .project-coda {
     display: grid;
     gap: 1.5rem;
-    align-items: end;
-    padding-top: clamp(2rem, 4vw, 3.5rem);
-    border-top: 1px solid color-mix(in oklab, var(--theme-overlay-text) 28%, transparent);
+    align-items: center;
+    padding: clamp(1.75rem, 4vw, 3rem);
+    border: var(--border);
+    color: var(--paper);
+    background: var(--ink);
+    box-shadow: 10px 10px 0 var(--accent-1);
+  }
+
+  .project-coda .kicker {
+    color: var(--ink);
+    background: var(--paper);
   }
 
   .project-coda h2 {
-    margin: 0;
-    color: var(--theme-overlay-text);
+    margin: 1rem 0 0;
+    color: var(--paper);
     font-family: var(--font-display);
-    font-size: clamp(2.25rem, 1.8rem + 2vw, 3.75rem);
-    font-weight: 600;
-    line-height: 0.98;
-    letter-spacing: -0.025em;word-spacing: 0.08em;
+    font-size: clamp(2.1rem, 1.7rem + 2vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
-  .project-coda p {
+  .project-coda p:not(.kicker) {
     margin: 0.6rem 0 0;
-    color: var(--theme-overlay-text);
+    color: color-mix(in oklab, var(--paper) 80%, var(--ink));
     font-size: var(--text-sm-fluid);
     line-height: 1.55;
   }
 
   .project-coda-link {
     justify-self: start;
+    --shadow-color: var(--paper);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .project-card:hover {
-      border-color: color-mix(
-        in oklab,
-        var(--theme-overlay-accent) 52%,
-        var(--theme-overlay-text)
-      );
-      box-shadow:
-        inset 0 1px 0 color-mix(in oklab, var(--theme-foreground) 10%, transparent),
-        0 1.4rem 3.5rem var(--theme-shadow);
-      transform: translateY(-0.3rem);
+      translate: -3px -3px;
+      box-shadow: 9px 9px 0 var(--chapter-color);
     }
 
-    .project-link:hover,
-    .project-coda-link:hover {
-      transform: translateY(-1px);
-    }
-
-    .project-link--secondary:hover {
-      border-color: color-mix(
-        in oklab,
-        var(--theme-overlay-accent) 58%,
-        var(--theme-overlay-text)
-      );
-      background: color-mix(in oklab, var(--theme-overlay-accent) 10%, transparent);
+    .project-card:hover .project-image {
+      transform: scale(1.025);
     }
   }
 
   @media (min-width: 48rem) {
-    .chapter-header {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      align-items: end;
-      gap: 2rem;
-    }
-
-    .chapter-header > p {
-      justify-self: end;
-    }
-
     .project-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .project-cell--lead {
       grid-column: 1 / -1;
-    }
-
-    .project-grid[data-count='4'] .project-cell:last-child {
-      width: calc((100% - var(--project-gap)) / 2);
-      grid-column: 1 / -1;
-      justify-self: center;
     }
 
     .project-coda {
@@ -745,69 +672,55 @@ const imagePlaceholder = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAAC
   }
 
   @media (min-width: 64rem) {
-    .project-grid {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
+    .project-grid[data-count='4'] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .project-cell--lead {
+    .project-cell--lead .project-card {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(20rem, 2fr);
+      grid-template-rows: auto 1fr;
+    }
+
+    .project-cell--lead .win-bar {
       grid-column: 1 / -1;
     }
 
-    .project-grid[data-count='4'] .project-cell:not(.project-cell--lead) {
-      width: 100%;
-      grid-column: span 4;
-    }
-
-    .project-grid[data-count='5'] .project-cell:not(.project-cell--lead) {
-      width: 100%;
-      grid-column: span 3;
-    }
-
-    .project-grid[data-count='3'] .project-cell:not(.project-cell--lead) {
-      grid-column: span 6;
-    }
-  }
-
-  @media (min-width: 86rem) {
-    .project-cell--lead .project-card {
-      display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(23rem, 2fr);
-    }
-
     .project-cell--lead .project-visual {
-      aspect-ratio: 16 / 9;
-      border-right: 1px solid
-        color-mix(in oklab, var(--theme-overlay-text) 18%, transparent);
+      border-right: var(--border);
       border-bottom: 0;
     }
 
     .project-cell--lead .project-copy {
-      gap: 0.75rem;
-      padding: 1.5rem;
+      justify-content: center;
+      gap: 1rem;
+      padding: clamp(1.5rem, 2.5vw, 2.25rem);
     }
 
     .project-cell--lead .project-copy h3 {
-      font-size: clamp(2.25rem, 1.75rem + 1.5vw, 3.25rem);
+      font-size: clamp(2.1rem, 1.6rem + 1.4vw, 3rem);
     }
 
     .project-cell--lead .project-description {
-      font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+      font-size: var(--text-body-fluid);
+    }
+
+    .project-cell--lead .project-actions {
+      margin-top: 0.75rem;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .project-card,
-    .project-image,
-    .project-link,
-    .project-coda-link {
+    .project-image {
       transition: none;
     }
 
-    .project-card:hover,
-    .project-link:hover,
-    .project-link:active,
-    .project-coda-link:hover,
-    .project-coda-link:active {
+    .project-card:hover {
+      translate: none;
+    }
+
+    .project-card:hover .project-image {
       transform: none;
     }
   }
