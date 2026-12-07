@@ -30,7 +30,7 @@ const mobileLinks = siteConfig.navLinks.filter((link) => link.name !== 'Home')
   <header class="site-header">
     <a class="brand" href="/" aria-label="David Pine, home">
       <Image class="brand-avatar" src={avatarImage} alt="" width={42} height={42} />
-      <span class="brand-name">David Pine<span class="cursor" aria-hidden="true"></span></span>
+      <span class="brand-name">David Pine</span>
     </a>
 
     <nav class="desktop-nav" aria-label="Primary navigation">
@@ -206,12 +206,6 @@ const mobileLinks = siteConfig.navLinks.filter((link) => link.name !== 'Home')
 
   .brand:hover .brand-avatar {
     box-shadow: 3px 3px 0 var(--accent-2);
-  }
-
-  .brand-name .cursor {
-    width: 0.5em;
-    height: 0.85em;
-    margin-left: 0.12em;
   }
 
   .brand-name {

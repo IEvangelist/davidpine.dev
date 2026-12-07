@@ -9,6 +9,7 @@ import SocialLinks from '~/components/SocialLinks.astro'
 import siteConfig from '~/site.config'
 import aboutPhoto from '~/assets/pics/132.jpg'
 import bookCover from '~/content/posts/learning-blazor/full-book-cover.png'
+import fowlerHugs from '~/assets/pics/david-fowler-hugs.png'
 import { dometrain } from '~/data/dometrain'
 
 const testimonials = [
@@ -21,11 +22,6 @@ const testimonials = [
   'David is a developer with skills and knowledge way beyond the number of years listed on his resume. Never afraid to suggest a better way but willing do what it takes to get things done. He is one of the most thorough programmer I have met in my IT career with a complete grasp all OOP principles and the SDLC. Always available to mentor and lean a hand when others are having difficulties. It was a great honor to have worked with him.',
 ]
 
-const previewQuote = (quote: string) => {
-  if (quote.length <= 140) return quote
-  const cut = quote.slice(0, 140)
-  return `${cut.slice(0, cut.lastIndexOf(' '))}...`
-}
 const featuredQuote =
   'You are a beacon of light in a grumpy world of developers. Your excitement is infectious.'
 ---
@@ -170,6 +166,25 @@ const featuredQuote =
         <Icon name="ph:arrow-up-right" aria-hidden="true" />
       </a>
     </div>
+    <a
+      class="wrapped-card"
+      href="https://git-wrapped.com/profiles/IEvangelist"
+      target="_blank"
+      data-reveal
+    >
+      <span class="win-bar">
+        <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>~/git-wrapped/2026.png</span>
+        <Icon name="ph:arrow-up-right" aria-hidden="true" />
+      </span>
+      <img
+        src="https://git-wrapped.com/api/github/wrapped-card?username=IEvangelist"
+        width="1200"
+        height="630"
+        loading="lazy"
+        alt="David Pine's GitHub Wrapped 2026 card showing commits, longest streak, best month, best day, stars, and top languages led by C#"
+      />
+    </a>
   </section>
 
   <section class="about-section testimonials-section">
@@ -182,28 +197,45 @@ const featuredQuote =
       <blockquote class="featured-quote" data-reveal>
         “{featuredQuote}”
       </blockquote>
-      <div class="quote-archive">
+      <figure class="fowler-hug brut" data-reveal>
+        <div class="win-bar">
+          <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>~/teams/david-fowler.png</span>
+        </div>
+        <Image
+          src={fowlerHugs}
+          alt={'David Fowler writes, "Where is David Pine I need to hug him," above a screenshot of Aspire CLI API documentation search and lookup results.'}
+          widths={[640, 914]}
+          sizes="(max-width: 768px) 100vw, 56rem"
+        />
+        <figcaption>
+          David Fowler, after seeing the Aspire docs tooling in action. <a
+            href="/posts/aspire-docs-mcp-tools">Read the story</a
+          >.
+        </figcaption>
+      </figure>
+      <div class="quote-wall">
         {
-          testimonials.map((testimonial, index) => (
-            <details
+          testimonials.slice(1).map((testimonial, index) => (
+            <figure
+              class="quote-card"
+              data-reveal
               style={{
-                '--quote-color': [
-                  'var(--theme-blue)',
-                  'var(--theme-magenta)',
-                  'var(--theme-green)',
-                  'var(--theme-yellow)',
-                  'var(--theme-cyan)',
-                  'var(--theme-accent)',
-                ][index % 6],
+                '--quote-color': ['var(--accent-1)', 'var(--accent-2)', 'var(--accent-3)'][
+                  index % 3
+                ],
               }}
             >
-              <summary>
-                <span class="quote-index">{String(index + 1).padStart(2, '0')}</span>
-                <span>“{previewQuote(testimonial)}”</span>
-                <Icon class="quote-toggle" name="ph:plus" aria-hidden="true" />
-              </summary>
-              <blockquote>{testimonial}</blockquote>
-            </details>
+              <div class="win-bar">
+                <span class="win-dots" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span>~/testimonials/{String(index + 1).padStart(2, '0')}.txt</span>
+              </div>
+              <blockquote>“{testimonial}”</blockquote>
+            </figure>
           ))
         }
       </div>
@@ -390,6 +422,68 @@ const featuredQuote =
     height: 1.2rem;
   }
 
+  .wrapped-card {
+    grid-column: 1 / -1;
+    display: block;
+    width: min(100%, 60rem);
+    border: var(--border);
+    color: var(--ink);
+    background: var(--paper);
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    transition:
+      translate var(--duration-press) var(--ease-snap),
+      box-shadow var(--duration-press) var(--ease-snap);
+  }
+
+  .wrapped-card:hover {
+    translate: -2px -2px;
+    box-shadow: var(--shadow-hover);
+  }
+
+  .wrapped-card .win-bar svg {
+    width: 1rem;
+    height: 1rem;
+    margin-left: auto;
+    flex: none;
+  }
+
+  .wrapped-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .fowler-hug {
+    margin: 0 0 clamp(2.5rem, 5vw, 4rem);
+    background: var(--paper);
+  }
+
+  .fowler-hug :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .fowler-hug figcaption {
+    padding: 0.9rem 1.1rem;
+    border-top: var(--border);
+    color: var(--theme-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs-fluid);
+  }
+
+  .fowler-hug figcaption a {
+    color: var(--accent-1);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
   .testimonials-section {
     display: grid;
     grid-template-columns: minmax(16rem, 0.62fr) minmax(0, 1.38fr);
@@ -429,62 +523,30 @@ const featuredQuote =
     text-wrap: balance;
   }
 
-  .quote-archive {
-    border-bottom: var(--rule-dashed);
+  .quote-wall {
+    columns: 2 20rem;
+    column-gap: 1.5rem;
   }
 
-  .quote-archive details {
-    border-top: var(--rule-dashed);
+  .quote-card {
+    break-inside: avoid;
+    margin: 0 0 1.5rem;
+    border: var(--border);
+    background: var(--paper);
+    box-shadow: 6px 6px 0 var(--quote-color);
   }
 
-  .quote-archive summary {
-    display: grid;
-    grid-template-columns: 2.5rem minmax(0, 1fr) 1.5rem;
-    align-items: start;
-    gap: clamp(0.75rem, 2vw, 1.5rem);
-    padding-block: 1.35rem;
-    color: var(--theme-foreground);
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .quote-archive summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .quote-archive summary > span:nth-child(2) {
-    max-width: 54ch;
-    font-size: clamp(1rem, 1.6vw, 1.2rem);
-    line-height: 1.5;
-  }
-
-  .quote-index {
-    color: color-mix(in oklab, var(--quote-color) 72%, var(--theme-foreground));
-    font-family: var(--font-mono);
-    font-size: var(--text-xs-fluid);
-  }
-
-  .quote-toggle {
-    width: 1.2rem;
-    height: 1.2rem;
-    color: var(--quote-color);
-    transition: transform var(--duration-fast) var(--ease-out-expo);
-  }
-
-  details[open] .quote-toggle {
-    transform: rotate(45deg);
-  }
-
-  .quote-archive blockquote {
+  .quote-card blockquote {
     margin: 0;
-    padding: 0 0 2rem calc(2.5rem + clamp(0.75rem, 2vw, 1.5rem));
+    padding: clamp(1rem, 2.5vw, 1.5rem);
     border: 0;
-    color: var(--theme-text-muted);
+    color: var(--ink);
     background: none;
-    font-size: 1rem;
-    line-height: 1.7;
+    font-size: var(--text-body-fluid);
+    font-style: normal;
+    line-height: 1.6;
+    text-wrap: pretty;
   }
-
   @media (max-width: 47.99rem) {
     .origin-story,
     .bio-section,
@@ -504,14 +566,6 @@ const featuredQuote =
 
     .testimonial-intro {
       position: static;
-    }
-
-    .quote-archive summary {
-      grid-template-columns: 2rem minmax(0, 1fr) 1.25rem;
-    }
-
-    .quote-archive blockquote {
-      padding-left: calc(2rem + 0.75rem);
     }
   }
 </style>

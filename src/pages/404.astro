@@ -1,4 +1,5 @@
 ---
+import { Icon } from 'astro-icon/components'
 import Layout from '~/layouts/Layout.astro'
 
 const devJokes = [
@@ -59,7 +60,7 @@ const httpCodes = [
   { code: '403', meaning: 'Forbidden' },
   { code: '404', meaning: 'Not Found ← You are here' },
   { code: '418', meaning: "I'm a teapot 🫖" },
-  { code: '429', meaning: 'Too Many Requests' },
+  { code: '420', meaning: 'Enhance Your Calm 🌿' },
   { code: '500', meaning: 'Internal Server Error' },
   { code: '502', meaning: 'Bad Gateway' },
   { code: '503', meaning: 'Service Unavailable' },
@@ -71,55 +72,59 @@ const httpCodes = [
   description="The page you're looking for doesn't exist"
 >
   <div class="error-page">
-    <div class="glitch-container">
-      <h1 class="glitch" data-text="404">404</h1>
-    </div>
-
-    <p class="error-subtitle">Page Not Found</p>
-
-    <div class="joke-container">
-      <p class="joke">{randomJoke}</p>
-      <button id="new-joke" class="joke-btn" title="Get another joke"
-        >🎲 Another one</button
-      >
-    </div>
-
-    <div class="terminal">
-      <div class="terminal-header">
-        <span class="terminal-btn red"></span>
-        <span class="terminal-btn yellow"></span>
-        <span class="terminal-btn green"></span>
-        <span class="terminal-title">bash</span>
+    <section class="error-hero">
+      <div class="error-copy">
+        <p class="kicker kicker--ink">GET {Astro.url.pathname}</p>
+        <h1 class="error-code"><span class="hl">404</span></h1>
+        <p class="error-title">Page not found.</p>
+        <p class="joke lead">{randomJoke}</p>
+        <div class="actions">
+          <a href="/" class="btn btn--primary">
+            <Icon name="ph:house-bold" aria-hidden="true" />
+            Go home
+          </a>
+          <a href="/posts" class="btn">
+            <Icon name="ph:book-open-bold" aria-hidden="true" />
+            Read the blog
+          </a>
+          <button id="new-joke" type="button" class="btn btn--sun">
+            <Icon name="ph:dice-five-bold" aria-hidden="true" />
+            Another one
+          </button>
+        </div>
       </div>
-      <div class="terminal-body">
-        <p><span class="prompt">$</span> curl -I {Astro.url.pathname}</p>
-        <p class="response">HTTP/1.1 404 Not Found</p>
-        <p class="response">X-Powered-By: Astro</p>
-        <p class="response">X-Developer: David Pine</p>
-        <p class="response">X-Coffee-Level: Low</p>
-        <p class="response">X-Humor: Enabled</p>
-        <p><span class="prompt">$</span> <span class="cursor">_</span></p>
-      </div>
-    </div>
 
-    <div class="actions">
-      <a href="/" class="btn primary">
-        <span class="btn-icon">🤓</span>
-        Go Home
-      </a>
-      <a href="/posts" class="btn secondary">
-        <span class="btn-icon">📚</span>
-        Read Blog
-      </a>
-      <button id="copy-error" class="btn secondary">
-        <span class="btn-icon">📋</span>
-        Copy Stack Trace
-      </button>
-    </div>
+      <figure class="terminal brut">
+        <div class="win-bar">
+          <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>~/bash</span>
+        </div>
+        <div class="terminal-body">
+          <p><span class="prompt">$</span> curl -I {Astro.url.pathname}</p>
+          <p class="response status">HTTP/1.1 404 Not Found</p>
+          <p class="response">X-Powered-By: Astro</p>
+          <p class="response">X-Developer: David Pine</p>
+          <p class="response">X-Coffee-Level: Low</p>
+          <p class="response">X-Humor: Enabled</p>
+          <p><span class="prompt">$</span> <span class="cursor" aria-hidden="true"></span></p>
+        </div>
+      </figure>
+    </section>
 
-    <details class="stack-trace">
-      <summary>📜 View "Stack Trace" (for debugging purposes)</summary>
-      <pre><code>PageNotFoundException: The requested resource was not found
+    <div class="error-details">
+      <details class="stack-trace brut" open>
+        <summary class="win-bar">
+          <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>stack-trace.log</span>
+          <Icon name="ph:caret-down-bold" class="summary-caret" aria-hidden="true" />
+        </summary>
+        <div class="stack-actions">
+          <button id="copy-error" type="button" class="btn">
+            <Icon name="ph:copy-bold" aria-hidden="true" />
+            <span class="copy-label">Copy stack trace</span>
+          </button>
+        </div>
+        <pre><code>PageNotFoundException: The requested resource was not found
     at Router.resolve(/universe/internet/davidpine.dev{Astro.url.pathname})
     at Browser.navigate(user-action:click)
     at Human.clickLink(curiosity.js:42)
@@ -136,28 +141,26 @@ Suggested fixes:
     3. Try turning it off and on again
     4. Have you tried using Astro? It's pretty great.
     5. Accept that entropy comes for us all</code></pre>
-    </details>
+      </details>
 
-    <div class="http-codes">
-      <h3>
-        HTTP Status Code Reference <span class="subtitle">(since you're here anyway)</span
-        >
-      </h3>
-      <div class="codes-grid">
-        {
-          httpCodes.map((item) => (
-            <div class:list={['code-item', { highlight: item.code === '404' }]}>
-              <span class="code">{item.code}</span>
-              <span class="meaning">{item.meaning}</span>
-            </div>
-          ))
-        }
-      </div>
+      <section class="http-codes brut" aria-labelledby="http-codes-title">
+        <p class="kicker kicker--alt">man http</p>
+        <h2 id="http-codes-title" class="section-title">Status codes</h2>
+        <p class="codes-note">Since you're here anyway.</p>
+        <div class="codes-grid">
+          {
+            httpCodes.map((item) => (
+              <div class:list={['code-item', { highlight: item.code === '404' }]}>
+                <span class="code">{item.code}</span>
+                <span class="meaning">{item.meaning}</span>
+              </div>
+            ))
+          }
+        </div>
+      </section>
     </div>
 
-    <div class="easter-egg">
-      <p>🥚 Psst... try the Konami code</p>
-    </div>
+    <p class="easter-egg">Psst... try the Konami code</p>
   </div>
 </Layout>
 
@@ -224,11 +227,11 @@ Suggested fixes:
     const stackTrace = document.querySelector('.stack-trace pre code')?.textContent || ''
     try {
       await navigator.clipboard.writeText(stackTrace)
-      const btn = document.getElementById('copy-error')
-      if (btn) {
-        const originalText = btn.innerHTML
-        btn.innerHTML = '<span class="btn-icon">✅</span> Copied!'
-        setTimeout(() => (btn.innerHTML = originalText), 2000)
+      const label = document.querySelector('#copy-error .copy-label')
+      if (label) {
+        const originalText = label.textContent
+        label.textContent = 'Copied!'
+        setTimeout(() => (label.textContent = originalText), 2000)
       }
     } catch (err) {
       console.error('Failed to copy:', err)
@@ -360,274 +363,129 @@ Suggested fixes:
 
 <style>
   .error-page {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    gap: var(--section-space);
+    padding-block: clamp(2.5rem, 7vh, 5rem) var(--section-space);
+  }
+
+  .error-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(20rem, 0.95fr);
     align-items: center;
-    justify-content: center;
-    min-height: 80vh;
-    padding: 2rem;
-    text-align: center;
+    gap: clamp(2.5rem, 6vw, 6rem);
   }
 
-  .glitch-container {
-    position: relative;
-    margin-bottom: 1rem;
+  .error-copy {
+    min-width: 0;
   }
 
-  .glitch {
-    font-size: 8rem;
-    font-weight: 900;
-    color: var(--theme-accent);
-    position: relative;
-    text-shadow:
-      0.05em 0 0 rgba(255, 0, 0, 0.75),
-      -0.025em -0.05em 0 rgba(0, 255, 0, 0.75),
-      0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
-    animation: glitch 500ms infinite;
+  .error-copy .kicker {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
-  @keyframes glitch {
-    0% {
-      text-shadow:
-        0.05em 0 0 rgba(255, 0, 0, 0.75),
-        -0.025em -0.05em 0 rgba(0, 255, 0, 0.75),
-        0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
-    }
-    14% {
-      text-shadow:
-        0.05em 0 0 rgba(255, 0, 0, 0.75),
-        -0.025em -0.05em 0 rgba(0, 255, 0, 0.75),
-        0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
-    }
-    15% {
-      text-shadow:
-        -0.05em -0.025em 0 rgba(255, 0, 0, 0.75),
-        0.025em 0.025em 0 rgba(0, 255, 0, 0.75),
-        -0.05em -0.05em 0 rgba(0, 0, 255, 0.75);
-    }
-    49% {
-      text-shadow:
-        -0.05em -0.025em 0 rgba(255, 0, 0, 0.75),
-        0.025em 0.025em 0 rgba(0, 255, 0, 0.75),
-        -0.05em -0.05em 0 rgba(0, 0, 255, 0.75);
-    }
-    50% {
-      text-shadow:
-        0.025em 0.05em 0 rgba(255, 0, 0, 0.75),
-        0.05em 0 0 rgba(0, 255, 0, 0.75),
-        0 -0.05em 0 rgba(0, 0, 255, 0.75);
-    }
-    99% {
-      text-shadow:
-        0.025em 0.05em 0 rgba(255, 0, 0, 0.75),
-        0.05em 0 0 rgba(0, 255, 0, 0.75),
-        0 -0.05em 0 rgba(0, 0, 255, 0.75);
-    }
-    100% {
-      text-shadow:
-        -0.025em 0 0 rgba(255, 0, 0, 0.75),
-        -0.025em -0.025em 0 rgba(0, 255, 0, 0.75),
-        -0.025em -0.05em 0 rgba(0, 0, 255, 0.75);
-    }
+  .error-code {
+    margin: clamp(1.25rem, 3vw, 2rem) 0 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 14vw, 11rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.05em;
   }
 
-  .error-subtitle {
-    font-size: 1.5rem;
-    color: var(--theme-foreground);
-    opacity: 0.8;
-    margin-bottom: 2rem;
+  .error-code .hl {
+    display: inline-block;
+    padding: 0.04em 0.12em 0;
+    line-height: 0.8;
+    box-shadow: 0.05em 0.05em 0 var(--accent-1);
   }
 
-  .joke-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 2rem;
+  .error-title {
+    margin: clamp(1.25rem, 3vw, 2rem) 0 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: var(--text-h2-fluid);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    word-spacing: 0.12em;
   }
 
   .joke {
-    font-size: 1.25rem;
-    color: var(--theme-foreground);
-    max-width: 500px;
-    font-style: italic;
-    transition: opacity 0.3s ease;
+    margin: clamp(1rem, 2.5vw, 1.5rem) 0 0;
   }
 
   .joke-change {
-    animation: fadeIn 0.3s ease;
+    animation: joke-in var(--duration-medium) var(--ease-out-expo);
   }
 
-  @keyframes fadeIn {
+  @keyframes joke-in {
     from {
       opacity: 0;
-      transform: translateY(-10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .joke-btn {
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: var(--theme-foreground);
-    padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
-    cursor: pointer;
-    font-size: 0.875rem;
-    transition:
-      color 0.2s ease,
-      background-color 0.2s ease,
-      border-color 0.2s ease;
-  }
-
-  .joke-btn:hover {
-    background: var(--theme-accent);
-    color: var(--theme-on-accent);
-    border-color: var(--theme-accent);
-  }
-
-  .terminal {
-    background: #1e1e1e;
-    border-radius: 0.75rem;
-    overflow: hidden;
-    width: 100%;
-    max-width: 600px;
-    margin-bottom: 2rem;
-    font-family: 'JetBrains Mono Variable', monospace;
-    text-align: left;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-  }
-
-  .terminal-header {
-    background: #323232;
-    padding: 0.75rem 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .terminal-btn {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-  }
-
-  .terminal-btn.red {
-    background: #ff5f56;
-  }
-  .terminal-btn.yellow {
-    background: #ffbd2e;
-  }
-  .terminal-btn.green {
-    background: #27c93f;
-  }
-
-  .terminal-title {
-    margin-left: auto;
-    font-size: 0.75rem;
-    color: #888;
-  }
-
-  .terminal-body {
-    padding: 1rem;
-    font-size: 0.875rem;
-    line-height: 1.6;
-  }
-
-  .terminal-body p {
-    margin: 0.25rem 0;
-    color: #ccc;
-  }
-
-  .prompt {
-    color: #27c93f;
-    margin-right: 0.5rem;
-  }
-
-  .response {
-    color: #888;
-    padding-left: 1.5rem;
-  }
-
-  .cursor {
-    animation: blink 1s infinite;
-  }
-
-  @keyframes blink {
-    0%,
-    50% {
-      opacity: 1;
-    }
-    51%,
-    100% {
-      opacity: 0;
+      transform: translateY(-8px);
     }
   }
 
   .actions {
     display: flex;
-    gap: 1rem;
     flex-wrap: wrap;
-    justify-content: center;
-    margin-bottom: 2rem;
+    gap: 1rem;
+    margin-top: 2.25rem;
   }
 
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    border-radius: 0.5rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition:
-      color 0.2s ease,
-      background-color 0.2s ease,
-      border-color 0.2s ease,
-      transform 0.2s ease;
-    cursor: pointer;
-    border: none;
-    font-size: 1rem;
+  .terminal {
+    min-width: 0;
+    margin: 0;
+    background: var(--paper);
+    box-shadow: var(--shadow-lg);
   }
 
-  .btn.primary {
-    background: var(--theme-accent);
-    color: var(--theme-on-accent);
+  .terminal-body {
+    padding: clamp(1rem, 3vw, 1.75rem);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm-fluid);
+    line-height: 1.7;
+    overflow-x: auto;
   }
 
-  .btn.primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  .terminal-body p {
+    margin: 0;
+    color: var(--ink);
+    white-space: nowrap;
   }
 
-  .btn.secondary {
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: var(--theme-foreground);
+  .prompt {
+    margin-right: 0.5rem;
+    color: var(--accent-1);
+    font-weight: 700;
   }
 
-  .btn.secondary:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: var(--theme-accent);
+  .response {
+    padding-left: 1.25rem;
+    color: var(--theme-text-muted);
+  }
+
+  .response.status {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .error-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1.5rem, 4vw, 3rem);
   }
 
   .stack-trace {
-    width: 100%;
-    max-width: 600px;
-    margin-bottom: 2rem;
-    text-align: left;
+    min-width: 0;
   }
 
   .stack-trace summary {
+    border-bottom: none;
     cursor: pointer;
-    padding: 0.75rem;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 0.5rem;
-    color: var(--theme-foreground);
     list-style: none;
   }
 
@@ -636,95 +494,107 @@ Suggested fixes:
   }
 
   .stack-trace[open] summary {
-    border-radius: 0.5rem 0.5rem 0 0;
-    border-bottom: none;
+    border-bottom: var(--border);
+  }
+
+  .stack-trace .summary-caret {
+    width: 1rem;
+    height: 1rem;
+    margin-left: auto;
+    flex: none;
+    transition: rotate var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .stack-trace[open] .summary-caret {
+    rotate: 180deg;
+  }
+
+  .stack-actions {
+    padding: 1rem 1.25rem 0;
   }
 
   .stack-trace pre {
-    background: #1e1e1e;
-    padding: 1rem;
-    border-radius: 0 0 0.5rem 0.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-top: none;
-    overflow-x: auto;
-    font-size: 0.75rem;
-    color: #e06c75;
     margin: 0;
+    padding: 1.25rem;
+    overflow-x: auto;
+    color: var(--ink);
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs-fluid);
+    line-height: 1.6;
+    white-space: pre-wrap;
+  }
+
+  .stack-trace code {
+    display: block;
+    overflow-wrap: anywhere;
   }
 
   .http-codes {
-    width: 100%;
-    max-width: 600px;
-    margin-bottom: 2rem;
+    min-width: 0;
+    padding: clamp(1.25rem, 3vw, 2rem);
   }
 
-  .http-codes h3 {
-    color: var(--theme-foreground);
-    margin-bottom: 1rem;
-    font-size: 1rem;
+  .http-codes .section-title {
+    margin-top: 1rem;
   }
 
-  .http-codes .subtitle {
-    font-weight: 400;
-    opacity: 0.6;
-    font-size: 0.875rem;
+  .codes-note {
+    margin: 0.5rem 0 1.5rem;
+    color: var(--theme-text-muted);
   }
 
   .codes-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
   }
 
   .code-item {
     display: flex;
+    min-width: 0;
     gap: 0.75rem;
     padding: 0.5rem 0.75rem;
-    border-radius: 0.25rem;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 0.8rem;
-    color: var(--theme-foreground);
-  }
-
-  .code-item.highlight {
-    background: var(--theme-accent);
-    color: var(--theme-on-accent);
-    border-color: var(--theme-accent);
+    border: var(--border-thin);
+    color: var(--ink);
+    background: var(--paper);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs-fluid);
   }
 
   .code-item .code {
-    font-weight: 700;
-    font-family: 'JetBrains Mono Variable', monospace;
     min-width: 2.5rem;
+    font-weight: 700;
   }
 
   .code-item .meaning {
-    opacity: 0.8;
+    color: var(--theme-text-muted);
+  }
+
+  .code-item.highlight {
+    color: var(--on-accent-1);
+    background: var(--accent-1);
+    box-shadow: 3px 3px 0 var(--shadow-color);
   }
 
   .code-item.highlight .meaning {
-    opacity: 1;
+    color: inherit;
   }
 
   .easter-egg {
-    margin-top: 2rem;
-    font-size: 0.75rem;
-    color: var(--theme-foreground);
-    opacity: 0.3;
-    transition: opacity 0.3s ease;
+    justify-self: start;
+    margin: 0;
+    color: var(--theme-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs-fluid);
+    opacity: 0.45;
     cursor: pointer;
     user-select: none;
+    transition: opacity var(--duration-fast) var(--ease-out-expo);
   }
 
   .easter-egg:hover {
-    opacity: 0.6;
-  }
-
-  @media (hover: none) {
-    .easter-egg {
-      opacity: 0.5;
-    }
+    opacity: 0.8;
   }
 
   :global(.party-mode) {
@@ -732,10 +602,7 @@ Suggested fixes:
   }
 
   @keyframes rainbow {
-    0% {
-      filter: hue-rotate(0deg);
-    }
-    100% {
+    to {
       filter: hue-rotate(360deg);
     }
   }
@@ -743,11 +610,11 @@ Suggested fixes:
   :global(.confetti) {
     position: fixed;
     top: -10px;
+    z-index: 9999;
     width: 10px;
     height: 10px;
-    animation: fall 3s linear forwards;
-    z-index: 9999;
     pointer-events: none;
+    animation: fall 3s linear forwards;
   }
 
   @keyframes fall {
@@ -757,228 +624,15 @@ Suggested fixes:
     }
   }
 
-  /* Prevent horizontal scrollbar from confetti */
   :global(body.party-mode) {
     overflow-x: hidden;
   }
 
-  @media (max-width: 640px) {
-    .glitch {
-      font-size: 5rem;
+  @media (max-width: 63.99rem) {
+    .error-hero,
+    .error-details {
+      grid-template-columns: 1fr;
     }
-
-    .joke {
-      font-size: 1rem;
-    }
-
-    .terminal {
-      font-size: 0.75rem;
-    }
-
-    .actions {
-      flex-direction: column;
-    }
-
-    .btn {
-      width: 100%;
-      justify-content: center;
-    }
-  }
-</style>
-
-<style>
-  .error-page {
-    align-items: flex-start;
-    justify-content: flex-start;
-    min-height: auto;
-    padding: clamp(4rem, 10vw, 9rem) 0;
-    text-align: left;
-  }
-
-  .glitch-container {
-    margin: 0;
-  }
-
-  .glitch {
-    margin: 0;
-    color: var(--theme-accent);
-    font-family: var(--font-display);
-    font-size: clamp(7rem, 22vw, 18rem);
-    line-height: 0.72;
-    letter-spacing: -0.09em;
-  }
-
-  .error-subtitle {
-    margin: 1.5rem 0 3rem;
-    color: var(--theme-foreground);
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 5vw, 4rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    opacity: 1;
-  }
-
-  .joke-container {
-    align-items: flex-start;
-    max-width: 44rem;
-    margin-bottom: 3rem;
-  }
-
-  .joke {
-    max-width: 42rem;
-    margin: 0;
-    color: var(--theme-text-muted);
-    font-family: var(--font-body);
-    font-size: var(--text-lead-fluid);
-    font-style: normal;
-    line-height: 1.5;
-  }
-
-  .joke-btn {
-    min-height: 2.75rem;
-    padding: 0.65rem 1rem;
-    border: var(--border-thin);
-    border-radius: 0;
-    color: var(--ink);
-    background: var(--paper);
-    box-shadow: 3px 3px 0 var(--shadow-color);
-    font-family: var(--font-mono);
-    font-weight: 700;
-    transition:
-      color var(--duration-fast) var(--ease-out-expo),
-      background-color var(--duration-fast) var(--ease-out-expo);
-  }
-
-  .joke-btn:hover {
-    color: var(--on-accent-3);
-    background: var(--accent-3);
-  }
-
-  .terminal {
-    max-width: 52rem;
-    margin-bottom: 3rem;
-    border: var(--border);
-    border-radius: 0;
-    background: var(--paper);
-    box-shadow: var(--shadow-lg);
-    font-family: var(--font-mono);
-  }
-
-  .terminal-header {
-    border-bottom: var(--border);
-    border-radius: 0;
-    background: color-mix(in oklab, var(--paper) 84%, var(--ink));
-  }
-
-  .terminal-btn {
-    border: 2px solid var(--ink);
-    border-radius: 0;
-  }
-
-  .terminal-title,
-  .terminal-body p,
-  .response {
-    color: var(--theme-text-muted);
-  }
-
-  .terminal-body {
-    padding: clamp(1rem, 4vw, 2rem);
-  }
-
-  .prompt {
-    color: var(--theme-accent);
-  }
-
-  .actions {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    margin-bottom: 3rem;
-  }
-
-  .actions .btn {
-    width: auto;
-    min-height: 3rem;
-    padding: 0.7rem 1rem;
-    border: var(--border);
-    border-radius: 0;
-    color: var(--ink);
-    background: var(--paper);
-    box-shadow: var(--shadow-sm);
-    text-decoration: none;
-  }
-
-  .actions .btn.primary {
-    color: var(--on-accent-1);
-    background: var(--accent-1);
-  }
-
-  .actions .btn:hover {
-    translate: -2px -2px;
-    box-shadow: 6px 6px 0 var(--shadow-color);
-  }
-
-  .stack-trace,
-  .http-codes {
-    width: min(100%, 62rem);
-    border: var(--border);
-    border-radius: 0;
-    background: var(--paper);
-    box-shadow: var(--shadow);
-  }
-
-  .stack-trace {
-    margin-bottom: 3rem;
-  }
-
-  .stack-trace summary {
-    padding: 1rem;
-    cursor: pointer;
-  }
-
-  .stack-trace pre {
-    margin: 0;
-    padding: 1.25rem;
-    border-top: var(--border);
-    overflow-x: auto;
-    white-space: pre-wrap;
-  }
-
-  .stack-trace code {
-    display: block;
-    max-width: 100%;
-    overflow-wrap: anywhere;
-  }
-
-  .http-codes {
-    padding: clamp(1rem, 4vw, 2rem);
-  }
-
-  .http-codes h3 {
-    font-family: var(--font-display);
-    font-size: clamp(1.5rem, 3vw, 2.4rem);
-    letter-spacing: -0.03em;
-  }
-
-  .codes-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .code-item {
-    border: var(--border-thin);
-    border-radius: 0;
-    background: var(--paper);
-    font-family: var(--font-mono);
-  }
-
-  .code-item.highlight {
-    color: var(--on-accent-1);
-    background: var(--accent-1);
-    box-shadow: 3px 3px 0 var(--shadow-color);
-  }
-
-  .easter-egg {
-    align-self: flex-start;
-    color: var(--theme-text-muted);
   }
 
   @media (max-width: 47.99rem) {
@@ -988,9 +642,10 @@ Suggested fixes:
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .glitch,
+    .joke-change,
     .cursor,
-    .confetti {
+    :global(.confetti),
+    :global(.party-mode) {
       animation: none !important;
     }
   }
